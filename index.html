@@ -324,7 +324,7 @@
         <div class="note">
             <strong>বিধিবদ্ধ সরকারি নিয়মের নির্দেশিকা:</strong> <br>
             ১. <strong>অবসর তারিখ নির্ধারণ বিধি (১ তারিখের স্পেশাল রুল):</strong> কর্মচারীর জন্ম মাসের ১ তারিখ হলে পূর্ববর্তী মাসের শেষ দিনে এবং ২ থেকে ৩১ তারিখের মধ্যে হলে সেই মাসেরই শেষ দিনে ৬০ বছর পূর্ণ সাপেক্ষে অবসর (DOR) নির্ধারিত হয়েছে। <br>
-            ২. <strong>সার্ভিস রাউন্ডিং স্ল্যাব বিধি:</strong> আপনার দেওয়া সুনির্দিষ্ট সূত্র <code>MIN(((IF(Months>=9,3,IF(Months>=6,2,IF(Months>=3,1,0)))+Years*2)/2),33)</code> প্রয়োগ করে বছর নির্ধারণ করা হয়েছে। <br>
+            ২. <strong>সার্ভিস রাউন্ডিং স্ল্যাব বিধি:</strong> আপনার দেওয়া সুনির্দিষ্ট সূত্র <code>MIN(Years + INT(Months/3)*0.25, 33)</code> (প্রতি পূর্ণ ৩ মাসে ০.২৫ বছর; যেমন ২৬ বছর ৭ মাস = ২৬.৫, ২৬ বছর ৫ মাস = ২৬.২৫) প্রয়োগ করে বছর নির্ধারণ করা হয়েছে। <br>
             ৩. <strong>মাসিক নেট পেনশন হিসাব:</strong> <code>(মূল বেসিক পেনশন + পেনশনের DA + চিকিৎসা ভাতা) - কমিউটেড বেসিক অংশ</code>।
         </div>
     </div>
@@ -408,20 +408,12 @@
             nMonths += 12;
         }
 
-        // --- কাস্টম স্ল্যাব অডিট ফর্মুলা ---
-        let halfYearsFromMonths = 0;
-        if (nMonths >= 9) {
-            halfYearsFromMonths = 3;
-        } else if (nMonths >= 6) {
-            halfYearsFromMonths = 2;
-        } else if (nMonths >= 3) {
-            halfYearsFromMonths = 1;
-        } else {
-            halfYearsFromMonths = 0;
-        }
-
-        let totalHalfYears = halfYearsFromMonths + (nYears * 2);
-        let qualifyingServiceYears = totalHalfYears / 2;
+        // --- কোয়ার্টার (৩ মাস = ০.২৫ বছর) স্ল্যাব ফর্মুলা ---
+        // যেমন: ২৬ বছর ৭ মাস = ২৬.৫ ; ২৬ বছর ৫ মাস = ২৬.২৫ ; ২৬ বছর ২ মাস = ২৬ ; ২৬ বছর ৯ মাস = ২৬.৭৫
+        let quarters = Math.floor(nMonths / 3);
+        let extraYears = quarters * 0.25;
+        let qualifyingServiceYears = nYears + extraYears;
+        let totalHalfYears = qualifyingServiceYears * 2;
         
         if (qualifyingServiceYears > 33) {
             qualifyingServiceYears = 33;
@@ -465,7 +457,7 @@
 
         document.getElementById('resServiceSpan').innerText = `যোগদান: ${formatDDate(doj)} | অবসর: ${formatDDate(originalDOR)} (অবৈতনিক ছুটি: ${lwp} দিন বাদ)`;
         document.getElementById('resRawBreakdown').innerText = `${nYears} বছর, ${nMonths} মাস, ${nDays} দিন`;
-        document.getElementById('resNetService').innerText = `${qualifyingServiceYears} বছর (অবশিষ্ট ${nMonths} মাস থেকে নীতি অনুযায়ী +${halfYearsFromMonths}টি হাফ-ইয়ার যুক্ত)`;
+        document.getElementById('resNetService').innerText = `${qualifyingServiceYears} বছর (অবশিষ্ট ${nMonths} মাস থেকে নীতি অনুযায়ী +${extraYears} বছর যুক্ত, প্রতি ৩ মাসে ০.২৫ বছর)`;
         document.getElementById('resGratuityEmoluments').innerText = `বেসিক ₹${lastBasic.toLocaleString('en-IN')} + ডিএ ₹${currentDaAmount.toLocaleString('en-IN')} = মোট ₹${gratuityEmoluments.toLocaleString('en-IN')}`;
         document.getElementById('resGratuity').innerText = "₹" + gratuity.toLocaleString('en-IN');
         document.getElementById('resGrossPension').innerText = "₹" + grossPension.toLocaleString('en-IN');
