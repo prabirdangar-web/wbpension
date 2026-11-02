@@ -126,6 +126,17 @@
             font-weight: bold;
         }
 
+        .stepper { display: flex; align-items: stretch; gap: 6px; }
+        .stepper input { flex: 1; min-width: 0; text-align: center; font-weight: 700; }
+        .stepper .pc { align-self: center; font-weight: 700; }
+        .stp { width: 42px; border: 1px solid var(--primary); background: #fff; color: var(--primary);
+               border-radius: 6px; font-size: 20px; font-weight: 700; cursor: pointer; }
+        .stp:hover { background: var(--primary); color: #fff; }
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .chips button { padding: 4px 9px; font-size: 12px; border: 1px solid #cbd5e1; background: #f8fafc;
+                        border-radius: 14px; cursor: pointer; color: var(--text-dark); }
+        .chips button:hover { background: var(--primary-light); border-color: var(--primary); }
+
         .section-title {
             grid-column: 1 / -1;
             font-size: 15px;
@@ -298,14 +309,21 @@
             <input type="number" id="ma" min="0" value="500">
         </div>
         <div class="form-group">
-            <label for="commutePct">পেনশন কমিউটেশনের হার সিলেক্ট করুন (% of Commute)</label>
-            <select id="commutePct">
-                <option value="40">৪০% (সর্বোচ্চ অনুমোদিত সীমা)</option>
-                <option value="30">৩০%</option>
-                <option value="20">২০%</option>
-                <option value="10">১০%</option>
-                <option value="0">০% (কমিউটেশন না করতে চাইলে)</option>
-            </select>
+            <label for="commutePct">পেনশন কমিউটেশনের হার (% of Commute) — যেকোনো % লিখুন, সর্বোচ্চ ৪০%</label>
+            <div class="stepper">
+                <button type="button" class="stp" onclick="stepCommute(-1)" title="১% কমান">−</button>
+                <input type="number" id="commutePct" min="0" max="40" step="0.5" value="40" oninput="clampCommute(false)" onchange="clampCommute(true)">
+                <span class="pc">%</span>
+                <button type="button" class="stp" onclick="stepCommute(1)" title="১% বাড়ান">+</button>
+            </div>
+            <div class="chips">
+                <button type="button" onclick="setCommute(0)">0%</button>
+                <button type="button" onclick="setCommute(10)">10%</button>
+                <button type="button" onclick="setCommute(20)">20%</button>
+                <button type="button" onclick="setCommute(30)">30%</button>
+                <button type="button" onclick="setCommute(35)">35%</button>
+                <button type="button" onclick="setCommute(40)">40% (সর্বোচ্চ)</button>
+            </div>
         </div>
 
         <div class="btn-container">
@@ -383,6 +401,24 @@
 </div>
 
 <script>
+    function setCommute(v) {
+        const el = document.getElementById('commutePct');
+        el.value = v;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    function stepCommute(d) {
+        const el = document.getElementById('commutePct');
+        let v = Math.round(((parseFloat(el.value) || 0) + d) * 100) / 100;
+        setCommute(Math.min(40, Math.max(0, v)));
+    }
+    function clampCommute(final) {
+        const el = document.getElementById('commutePct');
+        if (el.value === '') { if (final) el.value = 0; return; }
+        let v = parseFloat(el.value);
+        if (v > 40) el.value = 40;
+        if (v < 0) el.value = 0;
+    }
+
     let calculatedDORDate = null;
     let calculated = false;
     // once calculated, keep the output in step with the form
