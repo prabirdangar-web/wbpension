@@ -2,6 +2,9 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=912df8e1-1e19-44be-a4d2-74467d751270
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>পশ্চিমবঙ্গ স্কুল কর্মী পেনশন ও গ্র্যাচুইটি ক্যালকুলেটর (ROPA-19)</title>
     <style>
@@ -193,10 +196,18 @@
             margin-top: 15px;
         }
 
+        .page-links { text-align: center; margin: -10px 0 20px; }
+        .page-links a {
+            display: inline-block; padding: 9px 18px;
+            border: 1.5px solid var(--primary); border-radius: 6px;
+            color: var(--primary); font-weight: 600; font-size: 14px; text-decoration: none;
+        }
+        .page-links a:hover { background: var(--primary); color: #fff; }
+
         @media print {
             body { background: white; padding: 0; color: black; }
             .container { box-shadow: none; max-width: 100%; padding: 0; }
-            .grid, .btn-container { display: none !important; }
+            .grid, .btn-container, .page-links { display: none !important; }
             .results-section { display: block !important; }
             .note { border-left: 2px solid black; background: none; }
             th { background-color: #f3f4f6 !important; color: black !important; }
@@ -209,6 +220,10 @@
     <div class="header">
         <h1>পেনশন ও গ্র্যাচুইটি হিসাব বিবরণী (শিক্ষা দপ্তর)</h1>
         <p>পশ্চিমবঙ্গ সরকারের ROPA-2019 বিধি ও অডিট নিয়ম অনুযায়ী সুনির্দিষ্ট গণনা পদ্ধতি</p>
+    </div>
+
+    <div class="page-links">
+        <a href="life-certificate.html">জীবিত থাকার শংসাপত্র (Life Certificate) →</a>
     </div>
 
     <div class="grid">

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>জীবিত থাকার শংসাপত্র – Life Certificate Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2a41;--bg:#eef1f5;--card:#fff;--line:#c9d1dc;--acc:#0f5c4d;--acc2:#e9f3f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans Bengali','Nirmala UI','Vrinda',sans-serif;background:var(--bg);color:var(--ink)}
+.app{display:grid;grid-template-columns:360px 1fr;gap:16px;padding:16px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.panel h1{font-size:16px;margin:0 0 4px}
+.panel p.sub{font-size:12px;color:#5b6778;margin:0 0 10px}
+.panel h2{font-size:12px;margin:14px 0 6px;color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:3px}
+.row{display:grid;grid-template-columns:1fr;gap:2px;margin-bottom:7px}
+.row label{font-size:12px;color:#44505f}
+.row input,.row select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:13px;background:#fff}
+.row input:focus,.row select:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+button{font:inherit;font-size:13px;padding:7px 12px;border-radius:6px;border:1px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}
+button.p{background:var(--acc);color:#fff}
+.chk{display:flex;gap:6px;align-items:center;font-size:12px;margin:4px 0}
+.stage{overflow:auto;display:flex;justify-content:center}
+#sheet{width:210mm;height:297mm;background:#fff;color:#000;padding:9mm 12mm 8mm;box-shadow:0 2px 14px rgba(0,0,0,.18);font-size:14.5px;line-height:1.55;font-weight:600;overflow:hidden;flex:none}
+#sheet .ttl{text-align:center;font-size:50px;font-weight:800;line-height:1.1;margin:0}
+.hd{display:grid;grid-template-columns:47% 1fr;gap:10px;margin:4px 0 4px}
+.box{border:1.8px solid #000;padding:3px 8px;line-height:1.7;font-weight:700}
+.hr{text-align:center}
+.hr .sb{font-size:30px;font-weight:800;line-height:1.2}
+.hr .nt{font-weight:800;font-size:14.5px;line-height:1.45;margin-top:6px}
+.ln{display:inline-block;border-bottom:1.5px dotted #000;text-align:center;padding:0 3px;min-height:1.1em;vertical-align:baseline;font-weight:800;font-size:15.5px}
+.v{font-weight:800;font-size:15.5px}
+.bx{display:inline-block;width:1.4em;height:1.4em;border:1.8px solid #000;vertical-align:-0.3em;text-align:center;line-height:1.25em;font-weight:800;font-size:14px}
+.sel{border:1.8px solid #000;border-radius:50%;padding:0 5px;font-weight:800}
+.hh{font-weight:800;font-size:17px;margin-top:2px}
+.sg{display:flex;justify-content:space-between;align-items:flex-end}
+.sg .r{text-align:center;line-height:1.5}
+.sp{height:18px}
+.big{font-size:26px;font-weight:800;text-align:center;border-top:2px solid #000;margin-top:5px;padding-top:6px;line-height:1.3}
+.rt{text-align:right}
+@page{size:A4;margin:0}
+@media print{
+ body{background:#fff}
+ .app{display:block;padding:0}
+ .panel{display:none}
+ .stage{display:block;overflow:visible}
+ #sheet{box-shadow:none;margin:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:900px){.app{grid-template-columns:1fr}.panel{position:static;max-height:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="panel">
+  <h1>জীবিত থাকার শংসাপত্র</h1>
+  <p class="sub">Fill in the details; leave any field empty to print a dotted blank line for hand-writing.</p>
+  <div id="fields"></div>
+  <h2>Print options</h2>
+  <label class="chk"><input type="checkbox" id="addl" checked> Include additional certificate for family pensioners</label>
+  <div class="btns">
+   <button class="p" onclick="window.print()">Print / Save PDF</button>
+   <button onclick="save()">Save data</button>
+   <button onclick="load()">Load saved</button>
+   <button onclick="clr()">Clear all</button>
+  </div>
+ </div>
+ <div class="stage"><div id="sheet"></div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const BN='০১২৩৪৫৬৭৮৯';
+const CL=['রাজ্য সরকারী','রাজ্য সরকারী পারিবারিক','স্কুল বা কলেজ','পঞ্চায়েত','ভিন্ন রাজ্য','অন্যান্য'];
+const FP=['পারিবারিক পেনশন','অবিবাহিত কন্যা','বিধবা কন্যা','নাবালিকা কন্যা','নাবালক পুত্র','শারীরিক প্রতিবন্ধী'];
+// [id,label,type,options,group]
+const F=[
+ ['G','Pensioner details'],
+ ['ppoid','PPO ID (পি.পি.ও আই ডি)','text'],
+ ['mobile','Mobile no. (মোবাইল নং)','text'],
+ ['aadhaar','Aadhaar no. (আধার নং)','text'],
+ ['pan','PAN no. (প্যান নং)','text'],
+ ['caste','Caste (জাতি)','sel',['','হিন্দু','মুসলিম','অন্যান্য']],
+ ['cls','Pension category (পেনশনের শ্রেণী)','sel',['',...CL]],
+ ['G','Bank details'],
+ ['bank','Bank name (ব্যাঙ্কের নাম)','text'],
+ ['branch','Branch (শাখা)','text'],
+ ['acc','Account no. (অ্যাকাউন্ট নং)','text'],
+ ['ifsc','IFSC code (আই.এফ.এস.কোড)','text'],
+ ['G','1. Life certificate'],
+ ['ptype','Pensioner type','sel',['','পেনশনার','পারিবারিক পেনশনার']],
+ ['pre','Shri / Smt / Kumari','sel',['','শ্রী','শ্রীমতী','কুমারী']],
+ ['name','Name of pensioner','text'],
+ ['ppo','PPO no. (পি.পি.ও নং)','text'],
+ ['place1','Place (স্থান) – certifying officer','text'],
+ ['date1','Date (তাং)','date'],
+ ['G','2 & 3. Declaration'],
+ ['emp','Employed in Govt/other service?','sel',['','হ্যাঁ','না']],
+ ['empdet','Office/organisation name & joining date','text'],
+ ['oth','Receiving any other pension?','sel',['','হ্যাঁ','না']],
+ ['othppo','PPO no. of other pension','text'],
+ ['place2','Place (স্থান) – pensioner','text'],
+ ['date2','Date (তাং)','date'],
+ ['G','Additional certificate (family pensioners)'],
+ ['fam','Family pension category','sel',['',...FP]],
+ ['yr','Year of November (e.g. 2025)','text'],
+ ['mar','Marriage / remarriage','sel',['','বিবাহ করেছি','করি নাই']],
+ ['place3','Place (স্থান)','text'],
+ ['date3','Date (তাং)','date'],
+ ['wpos','Witness designation (পদের নাম)','text'],
+ ['date4','Witness date (তাং)','date']
+];
+const fb=$('fields');
+F.forEach(f=>{
+ if(f[0]==='G'){fb.insertAdjacentHTML('beforeend',`<h2>${f[1]}</h2>`);return}
+ const [id,lb,t,o]=f;
+ let c=t==='sel'?`<select id="${id}">${o.map(x=>`<option value="${x}">${x||'— select —'}</option>`).join('')}</select>`:`<input id="${id}" type="${t}">`;
+ fb.insertAdjacentHTML('beforeend',`<div class="row"><label for="${id}">${lb}</label>${c}</div>`);
+});
+const ids=F.filter(f=>f[0]!=='G').map(f=>f[0]);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const dig=s=>s;
+const v=id=>$(id).value.trim();
+const L=(t,w)=>`<span class="ln" style="min-width:${w}">${t?dig(esc(t)):'&nbsp;'}</span>`;
+const D=id=>{const x=v(id);if(!x)return'';const[a,b,c]=x.split('-');return`${c}/${b}/${a}`};
+const bx=on=>`<span class="bx">${on?'✓':'&nbsp;'}</span>`;
+// show list "a / b / c" with chosen one circled
+const pick=(cur,arr)=>arr.map(x=>x===cur?`<span class="sel">${x}</span>`:x).join(' / ');
+const field=(lbl,id,w)=>`${lbl}${L(v(id),w)}`;
+
+function render(){
+ const c=v('cls'),fm=v('fam'),y=parseInt(v('yr'));
+ const y2=isNaN(y)?'':y+1;
+ const hindi=v('caste');
+ let h=`
+ <div class="ttl">জীবিত থাকার শংসাপত্র</div>
+ <div class="hd">
+  <div class="box">
+   <div>পি.পি.ও আই ডি - ${v('ppoid')?'<b class="v">'+esc(v('ppoid'))+'</b>':''}</div>
+   <div>মোবাইল নং - ${v('mobile')?'<b class="v">'+esc(v('mobile'))+'</b>':''}</div>
+   <div>আধার নং - ${v('aadhaar')?'<b class="v">'+esc(v('aadhaar'))+'</b>':''}</div>
+   <div>প্যান নং (যদি থাকে) - ${v('pan')?'<b class="v">'+esc(v('pan'))+'</b>':''}</div>
+  </div>
+  <div class="hr">
+   <div class="sb">(লাইফ সার্টিফিকেট)</div>
+   <div class="nt">প্রতি বছর নভেম্বর মাসে এই শংসাপত্র জমা দিতে হবে।<br>(শংসাপত্রটি সকল পেনশনারের ক্ষেত্রে প্রযোজ্য)</div>
+  </div>
+ </div>
+ <div class="rt">জাতি ঃ হিন্দু ${bx(hindi==='হিন্দু')} / মুসলিম ${bx(hindi==='মুসলিম')} / অন্যান্য ${bx(hindi==='অন্যান্য')}</div>
+ <div>পেনশনের শ্রেণী বিন্যাস ঃ প্রযোজ্যক্ষেত্রে টিক (√) দিন</div>
+ <div>${CL.map(x=>`${x} ${bx(c===x)}`).join(' / ')}</div>
+ <div style="margin-top:6px">ব্যাঙ্কের নাম ${L(v('bank'),'95mm')} &nbsp;শাখা ${L(v('branch'),'50mm')}</div>
+ <div>অ্যাকাউন্ট নং ${L(v('acc'),'42%')} &nbsp;আই.এফ.এস.কোড ${L(v('ifsc'),'30%')}</div>
+
+ <div class="hh" style="margin-top:6px">১। জীবিত থাকার শংসাপত্র ঃ-</div>
+ <div>${pick(v('ptype'),['পেনশনার','পারিবারিক পেনশনার'])} ${pick(v('pre'),['শ্রী','শ্রীমতী','কুমারী'])} ${L(v('name'),'52%')}</div>
+ <div>যাঁর পি.পি.ও নং ${L(v('ppo'),'48%')} অদ্যাবধি জীবিত আছেন।</div>
+ <div class="sg" style="margin-top:6px">
+  <div>স্থান ঃ ${L(v('place1'),'38mm')}<br>তাং ঃ ${L(D('date1'),'38mm')}</div>
+  <div class="r"><div class="sp"></div>স্বাক্ষর<br>(গেজেটেড অফিসার / ব্যাঙ্ক ম্যানেজার)<br>শীলমোহর সহ</div>
+ </div>
+
+ <div class="hh" style="margin-top:6px">২। কাজে নিয়োগ অথবা নিয়োগ না হওয়ার ঘোষণাপত্র ঃ–</div>
+ <div>রাজ্য সরকারী / কেন্দ্রীয় সরকারী / অন্য কোন সংস্থান কাজে নিযুক্ত হয়েছেন কি ? (${pick(v('emp'),['হ্যাঁ','না'])})</div>
+ <div>নিযুক্ত হলে দপ্তর বা সংস্থার নাম ও যোগদানের তারিখ ${L(v('empdet'),'90mm')}</div>
+ <div class="hh">৩। অন্য কোন পেনশন পান কি ? <span style="font-weight:400">(${pick(v('oth'),['হ্যাঁ','না'])})</span> <span style="font-weight:400">। যদি পেয়ে থাকেন তার পি.পি.ও নম্বর ${L(v('othppo'),'40mm')}</span></div>
+ <div class="rt">(সেক্ষেত্রে পৃথক ভাবে অতিরিক্ত একটি লাইফ সার্টিফিকেট জমা দিতে হবে)।</div>
+ <div class="sg">
+  <div>স্থান ঃ ${L(v('place2'),'38mm')}<br>তাং ঃ ${L(D('date2'),'38mm')}</div>
+  <div class="r"><div class="sp"></div>স্বাক্ষর / টিপ সহি<br>(পেনশনার / পারিবারিক পেনশনার)<br>পি.পি.ও নং ${L(v('ppo'),'42mm')}</div>
+ </div>`;
+ if($('addl').checked){
+  h+=`
+ <div class="big">অতিরিক্ত শংসাপত্র যাহা পারিবারিক পেনশনারদের ক্ষেত্রে প্রযোজ্য</div>
+ <div>পারিবারিক পেনশনের শ্রেণী বিন্যাস ঃ প্রযোজ্য ক্ষেত্রে টিক (√) দিন</div>
+ <div>${FP.map((x,i)=>`${i<5?BN[i+1]+'। ':''}${x} ${bx(fm===x)}`).join(' &nbsp;')}</div>
+ <div class="hh">১, ২, ৩ ও ৪ নং পেনশনারের ক্ষেত্রে প্রযোজ্য ঃ</div>
+ <div style="text-align:justify">আমি এই মর্মে ঘোষণা করিতেছি যে, গত নভেম্বর, ${L(y?String(y):'','34mm')} থেকে অক্টোবর, ${L(y2?String(y2):'','34mm')} মধ্যে পুনঃ বিবাহ / বিবাহ ${pick(v('mar'),['করেছি','করি নাই'])}। পুনঃ বিবাহ / বিবাহ করিলে তৎক্ষণাৎ কোষাগার আধিকারিক ও ব্যাঙ্ক ম্যানেজারকে জানাইতে বাধ্য থাকিব।</div>
+ <div class="sg">
+  <div>স্থান ঃ ${L(v('place3'),'38mm')}<br>তাং ঃ ${L(D('date3'),'38mm')}</div>
+  <div class="r"><div class="sp"></div>স্বাক্ষর / টিপ সহি<br>(পেনশনার / পারিবারিক পেনশনার)<br>পি.পি.ও নং ${L(v('ppo'),'42mm')}</div>
+ </div>
+ <div style="margin-top:4px">উপরোক্ত ঘোষণাপত্র আমার জ্ঞান ও বিশ্বাসমতে সত্য।</div>
+ <div class="sg">
+  <div style="align-self:flex-end">তাং ঃ ${L(D('date4'),'38mm')}</div>
+  <div class="r" style="text-align:left"><div class="sp"></div>স্বাক্ষর ${L('','60mm')}<br>পদের নাম ${L(v('wpos'),'60mm')}<div style="text-align:center">(গেজেটেড অফিসার / ব্যাঙ্ক ম্যানেজার / প্রধান / কাউন্সিলার /<br>বা কোনো বিশেষ ব্যক্তি)</div></div>
+ </div>`;
+ }
+ const sh=$('sheet');sh.innerHTML=h;let fs=14.5;sh.style.fontSize=fs+'px';
+ while(sh.scrollHeight>sh.clientHeight+1&&fs>11){fs-=0.25;sh.style.fontSize=fs+'px'}
+}
+function save(){try{const o={};ids.forEach(i=>o[i]=$(i).value);o._addl=$('addl').checked;localStorage.setItem('lifecert',JSON.stringify(o));alert('Data saved in this browser.')}catch(e){alert('Saving is not available here.')}}
+function load(){try{const o=JSON.parse(localStorage.getItem('lifecert')||'null');if(!o){alert('No saved data found.');return}ids.forEach(i=>{if(o[i]!==undefined)$(i).value=o[i]});$('addl').checked=o._addl!==false;render()}catch(e){alert('Could not load saved data.')}}
+function clr(){if(!confirm('Clear all fields?'))return;ids.forEach(i=>$(i).value='');render()}
+document.querySelector('.panel').addEventListener('input',render);
+document.querySelector('.panel').addEventListener('change',render);
+render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
+</script>
+</body>
+</html>
