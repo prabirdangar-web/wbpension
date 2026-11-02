@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:'Noto Sans Bengali','Nirmala UI','Vrinda',sans-serif;background:var(--bg);color:var(--ink)}
 .app{display:grid;grid-template-columns:minmax(320px,380px) minmax(0,1fr);gap:16px;padding:16px;align-items:start}
-.stage{position:sticky;top:12px;max-height:calc(100vh - 24px)}
+.right{position:sticky;top:12px;min-width:0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
 .panel h1{font-size:16px;margin:0 0 4px}
 .panel p.sub{font-size:12px;color:#5b6778;margin:0 0 10px}
@@ -48,10 +48,23 @@ button.p{background:var(--acc);color:#fff}
  .app{display:block;padding:0}
  .panel{display:none}
  .stage{display:block;overflow:visible}
+ .right{position:static}
+ .tb,#banner{display:none !important}
+ #sheet.free{min-height:0}
  #sheet{box-shadow:none;margin:0;zoom:1 !important}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-@media(max-width:820px){.app{grid-template-columns:1fr}.panel,.stage{position:static;max-height:none}}
+@media(max-width:820px){.app{grid-template-columns:1fr}.panel,.right{position:static;max-height:none}}
+.tb{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px;margin-bottom:8px}
+.tbr{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:2px 0}
+.tb button{padding:3px 8px;font-size:13px;min-width:28px;line-height:1.3}
+.tb select,.tb input[type=text]{font:inherit;font-size:12px;padding:3px 4px;border:1px solid var(--line);border-radius:5px;background:#fff;max-width:130px}
+.tb input[type=color]{width:28px;height:26px;padding:0;border:1px solid var(--line);border-radius:5px;background:#fff;cursor:pointer}
+.tb .sep{width:1px;height:20px;background:var(--line);margin:0 3px}
+#banner{display:none;background:#fff8e1;border:1px solid #e6c34d;color:#6b5200;font-size:12px;padding:4px 8px;border-radius:6px;margin-bottom:6px}
+#sheet{outline:none}
+#sheet.free{height:auto;min-height:297mm;overflow:visible}
+#sheet table td{min-width:12mm}
 .fmt{background:var(--acc2);border:1px solid var(--acc);border-radius:6px;padding:8px;margin:0 0 6px}
 .fmt label{font-size:12px;font-weight:700;color:var(--acc);display:block;margin-bottom:3px}
 .fmt select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:13px}
@@ -76,7 +89,7 @@ button.p{background:var(--acc);color:#fff}
  <div class="panel">
   <h1>জীবিত থাকার শংসাপত্র</h1>
   <p class="sub" style="margin-bottom:6px"><a href="index.html">← Pension calculator</a></p>
-  <p class="sub">Fill in the details; leave any field empty to print a dotted blank line for hand-writing.</p>
+  <p class="sub">Fill in the details; leave any field empty to print a dotted blank line for hand-writing. You can also click on the page and edit it directly like a Word document.</p>
   <div class="fmt"><label for="fmt">Certificate format</label><select id="fmt"></select><small id="fmtnote"></small></div>
   <div id="fields"></div>
   <h2>Print options</h2>
@@ -99,7 +112,30 @@ button.p{background:var(--acc);color:#fff}
    <button onclick="clr()">Clear form</button>
   </div>
  </div>
- <div class="stage"><div id="sheet"></div></div>
+ <div class="right">
+  <div class="tb" id="tb">
+   <div class="tbr">
+    <button data-c="undo" title="Undo (Ctrl+Z)">↶</button><button data-c="redo" title="Redo (Ctrl+Y)">↷</button><span class="sep"></span>
+    <select id="ffam" title="Font"><option value="">Font</option><option>Arial</option><option>Times New Roman</option><option>Calibri</option><option>Verdana</option><option>Courier New</option><option>Nirmala UI</option><option>Vrinda</option><option>Noto Sans Bengali</option></select>
+    <select id="fsz" title="Font size (pt)"><option value="">Size</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>36</option></select><span class="sep"></span>
+    <button data-c="bold" title="Bold (Ctrl+B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl+I)"><i>I</i></button><button data-c="underline" title="Underline (Ctrl+U)"><u>U</u></button><button data-c="strikeThrough" title="Strikethrough"><s>S</s></button><button data-c="superscript" title="Superscript">x²</button><button data-c="subscript" title="Subscript">x₂</button><span class="sep"></span>
+    <input type="color" id="fcol" value="#000000" title="Text colour"><input type="color" id="fbg" value="#ffff00" title="Highlight colour"><span class="sep"></span>
+    <button data-c="justifyLeft" title="Align left">⬅</button><button data-c="justifyCenter" title="Centre">↔</button><button data-c="justifyRight" title="Align right">➡</button><button data-c="justifyFull" title="Justify">☰</button><span class="sep"></span>
+    <button data-c="insertUnorderedList" title="Bullets">• List</button><button data-c="insertOrderedList" title="Numbering">1. List</button><button data-c="outdent" title="Decrease indent">⇤</button><button data-c="indent" title="Increase indent">⇥</button><span class="sep"></span>
+    <button data-c="removeFormat" title="Clear formatting">Tx</button>
+   </div>
+   <div class="tbr">
+    <button id="btable" title="Insert table">▦ Table</button><button id="bhr" title="Insert line">― Line</button><button id="bdate" title="Insert today's date">📅 Date</button><span class="sep"></span>
+    <select id="zoom" title="Zoom"><option value="fit">Fit page</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option></select><span class="sep"></span>
+    <input type="text" id="ftxt" placeholder="Find"><button id="bfind">Find</button><input type="text" id="rtxt" placeholder="Replace with"><button id="brep">Replace all</button>
+   </div>
+   <div class="tbr">
+    <button class="p" id="bword">⬇ Download Word (.doc)</button><button class="p" onclick="window.print()">Print / PDF</button><button id="bregen" title="Rebuild the page from the form fields">↻ Regenerate from form</button>
+   </div>
+  </div>
+  <div id="banner">✎ Manual edits active – changes in the form on the left will not update this page. Click <b>Regenerate from form</b> to rebuild it (this discards your manual edits).</div>
+  <div class="stage"><div id="sheet"></div></div>
+ </div>
 </div>
 
 <script>
@@ -160,6 +196,8 @@ const ids=F.filter(f=>f[0]!=='G').map(f=>f[0]);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const dig=s=>s;
 const v=id=>$(id).value.trim();
+// PPO no. in the family-pensioner (2nd) part is printed only for family pensioners
+const fppo=()=>v('ptype')==='পারিবারিক পেনশনার'?v('ppo'):'';
 const L=(t,w)=>`<span class="ln" style="min-width:${w}">${t?dig(esc(t)):'&nbsp;'}</span>`;
 const D=id=>{const x=v(id);if(!x)return'';const[a,b,c]=x.split('-');return`${c}/${b}/${a}`};
 const bx=on=>`<span class="bx">${on?'✓':'&nbsp;'}</span>`;
@@ -217,7 +255,7 @@ function bnHTML(){
  <div style="text-align:justify">আমি এই মর্মে ঘোষণা করিতেছি যে, গত নভেম্বর, ${L(y?String(y):'','34mm')} থেকে অক্টোবর, ${L(y2?String(y2):'','34mm')} মধ্যে পুনঃ বিবাহ / বিবাহ ${pick(v('mar'),['করেছি','করি নাই'])}। পুনঃ বিবাহ / বিবাহ করিলে তৎক্ষণাৎ কোষাগার আধিকারিক ও ব্যাঙ্ক ম্যানেজারকে জানাইতে বাধ্য থাকিব।</div>
  <div class="sg">
   <div>স্থান ঃ ${L(v('place3'),'38mm')}<br>তাং ঃ ${L(D('date3'),'38mm')}</div>
-  <div class="r"><div class="sp"></div>স্বাক্ষর / টিপ সহি<br>(পেনশনার / পারিবারিক পেনশনার)<br>পি.পি.ও নং ${L(v('ppo'),'42mm')}</div>
+  <div class="r"><div class="sp"></div>স্বাক্ষর / টিপ সহি<br>(পেনশনার / পারিবারিক পেনশনার)<br>পি.পি.ও নং ${L(fppo(),'42mm')}</div>
  </div>
  <div style="margin-top:4px">উপরোক্ত ঘোষণাপত্র আমার জ্ঞান ও বিশ্বাসমতে সত্য।</div>
  <div class="sg">
@@ -255,8 +293,8 @@ function idTable(){return `<table class="kv">
 function nameLine(){return `${pk(E(PT,v('ptype')),['Pensioner','Family Pensioner'])} &nbsp;<b>${PL()}</b> ${L(v('name'),'60mm')}`}
 function offBlock(lbl){return `<div class="sig"><div>Place : ${L(v('place1'),'42mm')}<br>Date : ${L(D('date1'),'42mm')}</div>
  <div class="r"><div class="sp"></div>${L('','56mm')}<br>Signature of ${lbl}<br>Name : ${L(v('offname'),'42mm')}<br>Designation : ${L(v('offdes'),'38mm')}<br><i>(with office seal)</i></div></div>`}
-function pensSig(pl,dt){return `<div class="sig"><div>Place : ${L(pl,'42mm')}<br>Date : ${L(dt,'42mm')}</div>
- <div class="r"><div class="sp"></div>${L('','56mm')}<br>Signature / Thumb impression<br>of ${E(PT,v('ptype'))||'Pensioner / Family Pensioner'}<br>PPO No. ${L(v('ppo'),'34mm')}</div></div>`}
+function pensSig(pl,dt,pp){if(pp===undefined)pp=v('ppo');return `<div class="sig"><div>Place : ${L(pl,'42mm')}<br>Date : ${L(dt,'42mm')}</div>
+ <div class="r"><div class="sp"></div>${L('','56mm')}<br>Signature / Thumb impression<br>of ${E(PT,v('ptype'))||'Pensioner / Family Pensioner'}<br>PPO No. ${L(pp,'34mm')}</div></div>`}
 function empText(){const e=v('emp');
  if(e==='না')return `<p>(1) I have <b>not</b> been in receipt of any remuneration for service under the Central / State Government, a Government undertaking or a local fund during the period November ${L(v('yr'),'16mm')} to October ${L(v('yr')?String(+v('yr')+1):'','16mm')}.</p>`;
  if(e==='হ্যাঁ')return `<p>(2) I have been employed / re-employed in ${L(v('empdet'),'90mm')} and drew emoluments for the period ${L(v('empper'),'50mm')}.</p>`;
@@ -282,7 +320,7 @@ function wbEnHTML(){
  <div class="part" style="text-align:center">Additional certificate – applicable to Family Pensioners only</div>
  <div>Category of family pension (tick) : ${FP.map((x,i)=>`${i<5?(i+1)+'. ':''}${FPE[x]} ${bxe(fmv===x)}`).join(' &nbsp;')}</div>
  <p><b>For categories 1 – 4:</b> I declare that between November ${L(y?String(y):'','20mm')} and October ${L(y2?String(y2):'','20mm')} I <b>(${pk(E(MAE,v('mar')),['have married / re-married','have not married / re-married'],' &nbsp;<i>OR</i>&nbsp; ')})</b>. I shall inform the Treasury Officer and the Bank Manager immediately if I marry / re-marry.</p>
- ${pensSig(v('place3'),D('date3'))}
+ ${pensSig(v('place3'),D('date3'),fppo())}
  <p>The above declaration is true to the best of my knowledge and belief.</p>
  <div class="sig"><div>Date : ${L(D('date4'),'42mm')}</div><div class="r"><div class="sp"></div>${L('','56mm')}<br>Signature<br>Designation : ${L(v('wpos'),'40mm')}<br><small>(Gazetted Officer / Bank Manager / Head / Councillor / well-known person)</small></div></div>`}
  return h}
@@ -304,7 +342,7 @@ function sbiHTML(){
  ${pensSig(v('place2'),D('date2'))}
  <div class="part">C. Certificate of Re-marriage / Non-marriage <span style="font-weight:400">(family pensioners)</span></div>
  <p>I declare that I have <b>(${pk(E({'বিবাহ করেছি':'married / re-married','করি নাই':'not married / re-married'},v('mar')),['not married / re-married','married / re-married'],' &nbsp;<i>OR</i>&nbsp; ')})</b> during the twelve months ending October ${L(y2?String(y2):'','16mm')}. I shall inform the pension-paying authority immediately if I marry / re-marry.</p>
- ${pensSig(v('place3'),D('date3'))}
+ ${pensSig(v('place3'),D('date3'),fppo())}
  <p><b>Attestation :</b> The above declaration is correct to the best of my knowledge and belief.</p>
  <div class="sig"><div>Place / Date : ${L(D('date4'),'40mm')}</div><div class="r"><div class="sp"></div>${L('','56mm')}<br>Signature<br>Name &amp; designation : ${L(v('wpos'),'38mm')}</div></div>`;
  return h}
@@ -330,21 +368,29 @@ function bankHTML(){
  <p><small>Bank use : Verified against records &nbsp;☐ &nbsp; Jeevan Pramaan / physical certificate received on ${L('','30mm')} &nbsp; Entered by ${L('','30mm')}</small></p>`}
 
 function render(){
+ if(manual){fitView();return}
  const f=v('fmt')||'wb-bn';
  const h=f==='wb-en'?wbEnHTML():f==='sbi'?sbiHTML():f==='bank'?bankHTML():bnHTML();
- const sh=$('sheet');sh.classList.toggle('en',f!=='wb-bn');
+ const sh=$('sheet');sh.classList.remove('free');sh.classList.toggle('en',f!=='wb-bn');
  const nt=FMS.find(x=>x[0]===f);$('fmtnote').textContent=nt?nt[2]:'';
  sh.style.zoom=1;sh.innerHTML=h;let fs=f==='wb-bn'?14.5:f==='bank'?15.5:13;sh.style.fontSize=fs+'px';
  while(sh.scrollHeight>sh.clientHeight+1&&fs>8.5){fs-=0.25;sh.style.fontSize=fs+'px'}
  fitView();
 }
-function fitView(){const sh=$('sheet'),st=document.querySelector('.stage');sh.style.zoom=1;const w=sh.offsetWidth,h=sh.offsetHeight,a=st.clientWidth-6;let z=a<w?a/w:1;if(window.innerWidth>820)z=Math.min(z,(window.innerHeight-28)/h);sh.style.zoom=Math.max(.3,z)}
+function fitView(){const sh=$('sheet'),st=document.querySelector('.stage'),big=window.innerWidth>820;
+ const used=big?($('tb').offsetHeight+($('banner').style.display==='block'?$('banner').offsetHeight+6:0)+8):0;
+ st.style.maxHeight=big?(window.innerHeight-24-used)+'px':'';
+ sh.style.zoom=1;const w=sh.offsetWidth,h=sh.offsetHeight,a=st.clientWidth-6;
+ if(zmode!=='fit'){sh.style.zoom=zmode/100;return}
+ let z=a<w?a/w:1;if(big)z=Math.min(z,(window.innerHeight-28-used)/h);sh.style.zoom=Math.max(.3,z)}
 window.addEventListener('resize',fitView);
 const KEY='lifecert_records',DK='lifecert_draft';
 const getR=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
 const putR=r=>{try{localStorage.setItem(KEY,JSON.stringify(r));return true}catch(e){alert('Saving is not available in this browser.');return false}};
-const cur=()=>{const o={};ids.forEach(i=>o[i]=$(i).value);o._addl=$('addl').checked;return o};
-const fill=o=>{ids.forEach(i=>{$(i).value=o[i]!==undefined?o[i]:''});if(!$('fmt').value)$('fmt').selectedIndex=0;$('addl').checked=o._addl!==false;render()};
+const cur=()=>{const o={};ids.forEach(i=>o[i]=$(i).value);o._addl=$('addl').checked;if(manual)o._html=$('sheet').innerHTML;return o};
+const fill=o=>{ids.forEach(i=>{$(i).value=o[i]!==undefined?o[i]:''});if(!$('fmt').value)$('fmt').selectedIndex=0;$('addl').checked=o._addl!==false;
+ if(o._html){manual=true;const sh=$('sheet');sh.classList.toggle('en',$('fmt').value!=='wb-bn');sh.classList.add('free');sh.innerHTML=o._html;showBanner();fitView()}
+ else{manual=false;$('sheet').classList.remove('free');showBanner();render()}};
 const key=o=>(o.name||'')+'|'+(o.ppo||'');
 const lbl=o=>(o.name||'(no name)')+(o.ppo?' – '+o.ppo:'');
 function refresh(sel){const r=getR();$('recs').innerHTML=r.length?r.map((o,i)=>`<option value="${i}">${esc(lbl(o))}</option>`).join(''):'<option value="">— no saved records —</option>';if(sel!==undefined)$('recs').value=sel}
@@ -358,6 +404,66 @@ function importF(e){const f=e.target.files[0];if(!f)return;const rd=new FileRead
 function draft(){try{localStorage.setItem(DK,JSON.stringify(cur()))}catch(e){}}
 document.querySelector('.panel').addEventListener('input',()=>{render();draft()});
 document.querySelector('.panel').addEventListener('change',()=>{render();draft()});
+
+/* ================= Word-style editing ================= */
+let manual=false,savedRange=null,zmode='fit';
+const SH=$('sheet');
+SH.setAttribute('contenteditable','true');SH.setAttribute('spellcheck','false');
+const banner=$('banner');
+function showBanner(){banner.style.display=manual?'block':'none'}
+function afterEdit(){if(!manual){manual=true;SH.classList.add('free');showBanner()}draft();fitView()}
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&SH.contains(s.anchorNode))savedRange=s.getRangeAt(0).cloneRange()});
+function restore(){SH.focus();if(savedRange){const s=getSelection();s.removeAllRanges();s.addRange(savedRange)}}
+function ex(c,val){restore();document.execCommand(c,false,val===undefined?null:val);afterEdit()}
+SH.addEventListener('input',afterEdit);
+SH.addEventListener('paste',e=>{e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
+$('tb').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('tb').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b)ex(b.dataset.c)});
+$('ffam').addEventListener('change',e=>{if(e.target.value)ex('fontName',e.target.value);e.target.value=''});
+$('fsz').addEventListener('change',e=>{const pt=e.target.value;if(!pt)return;ex('fontSize',7);
+ SH.querySelectorAll('font[size="7"],span[style*="xxx-large"]').forEach(f=>{const sp=document.createElement('span');sp.style.fontSize=(pt*4/3)+'px';while(f.firstChild)sp.appendChild(f.firstChild);f.replaceWith(sp)});
+ e.target.value='';afterEdit()});
+$('fcol').addEventListener('input',e=>ex('foreColor',e.target.value));
+$('fbg').addEventListener('input',e=>ex('hiliteColor',e.target.value));
+$('btable').onclick=()=>{const r=prompt('Rows, columns (e.g. 3,2):','3,2');if(!r)return;const[a,b]=r.split(',').map(x=>Math.max(1,Math.min(20,parseInt(x)||1)));
+ let h='<table style="border-collapse:collapse;width:100%">';for(let i=0;i<a;i++){h+='<tr>';for(let j=0;j<(b||1);j++)h+='<td style="border:1px solid #000;padding:3px 6px">&nbsp;</td>';h+='</tr>'}ex('insertHTML',h+'</table><p><br></p>')};
+$('bhr').onclick=()=>ex('insertHorizontalRule');
+$('bdate').onclick=()=>ex('insertText',new Date().toLocaleDateString('en-GB'));
+$('zoom').addEventListener('change',e=>{zmode=e.target.value;fitView()});
+$('bfind').onclick=()=>{const t=$('ftxt').value;if(!t)return;if(!window.find(t,false,false,true))alert('Not found')};
+$('brep').onclick=()=>{const t=$('ftxt').value,r=$('rtxt').value;if(!t)return;const re=new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');let n=0;
+ const w=document.createTreeWalker(SH,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(x=>{if(re.test(x.nodeValue)){re.lastIndex=0;x.nodeValue=x.nodeValue.replace(re,()=>{n++;return r})}re.lastIndex=0});
+ if(n){afterEdit()}alert(n+' replaced')};
+$('bregen').onclick=()=>{if(manual&&!confirm('Discard your manual edits and rebuild the page from the form?'))return;manual=false;SH.classList.remove('free');showBanner();render();draft()};
+
+/* ---- Word (.doc) export: converts flex/grid layout to tables so Word keeps the layout ---- */
+function wordHTML(){
+ const c=SH.cloneNode(true);c.removeAttribute('contenteditable');c.removeAttribute('style');
+ const en=SH.classList.contains('en'),fs=parseFloat(SH.style.fontSize)||13,pt=Math.round(fs*0.74*10)/10;
+ const nb=n=>'&nbsp;'.repeat(Math.max(2,Math.round(n)));
+ c.querySelectorAll('.ln').forEach(e=>{const t=e.textContent.replace(/ /g,' ').trim(),mw=e.style.minWidth||'';
+  let mm=/mm/.test(mw)?parseFloat(mw):/%/.test(mw)?parseFloat(mw)*1.8:25;
+  const sp=document.createElement('span');sp.style.textDecoration='underline';
+  sp.innerHTML=t?'&nbsp;&nbsp;<b>'+e.innerHTML+'</b>&nbsp;&nbsp;':nb(mm/1.4);e.replaceWith(sp)});
+ c.querySelectorAll('.bx').forEach(e=>e.replaceWith(document.createTextNode(e.textContent.indexOf('✓')>-1?'☑':'☐')));
+ c.querySelectorAll('.spec').forEach(e=>{const t=document.createElement('div');t.innerHTML='<table style="border:1pt solid #000;width:62mm;height:15mm;border-collapse:collapse"><tr><td>&nbsp;</td></tr></table>';e.replaceWith(t.firstChild)});
+ c.querySelectorAll('.sp').forEach(e=>e.replaceWith(document.createElement('br')));
+ const S={'.ttl':`text-align:center;font-size:${en?22:36}pt;font-weight:bold;margin:0`,'.box':'border:1.5pt solid #000;padding:2pt 6pt;font-weight:bold','.hr':'text-align:center','.sb':'font-size:20pt;font-weight:bold','.nt':'font-weight:bold','.hh':`font-weight:bold;font-size:${pt+2}pt`,'.big':`font-size:${pt+6}pt;font-weight:bold;text-align:center;border-top:1.5pt solid #000;margin-top:4pt;padding-top:4pt`,'.rt':'text-align:right','.part':'font-weight:bold;background:#e8e8e8;border:1pt solid #000;padding:2pt 6pt;margin:6pt 0 3pt','.sub':`text-align:center;font-size:${pt-1}pt`,'.sel':'border:1pt solid #000;padding:0 2pt;font-weight:bold','.v':'font-weight:bold'};
+ Object.keys(S).forEach(k=>c.querySelectorAll(k).forEach(e=>{e.style.cssText+=';'+S[k]}));
+ c.querySelectorAll('table.kv').forEach(t=>{t.style.cssText='width:100%;border-collapse:collapse';t.querySelectorAll('td').forEach(td=>{td.style.cssText='border:1pt solid #000;padding:2pt 5pt;vertical-align:top'+(td.classList.contains('k')?';background:#f3f3f3;font-weight:bold':'')})});
+ const two=(e,va,w1)=>{const kids=[...e.children],t=document.createElement('table');t.setAttribute('width','100%');t.style.cssText='width:100%;border-collapse:collapse';const tr=t.insertRow();
+  kids.forEach((k,i)=>{const td=tr.insertCell();td.style.cssText='vertical-align:'+va+(i===0&&w1?';width:'+w1:'');if(i===kids.length-1&&kids.length>1)td.align='right';td.appendChild(k)});e.replaceWith(t)};
+ c.querySelectorAll('.hd').forEach(e=>two(e,'top','47%'));
+ c.querySelectorAll('.sg,.sig').forEach(e=>two(e,'bottom'));
+ const fam=en?'Arial,Helvetica,sans-serif':"'Nirmala UI','Vrinda','Noto Sans Bengali',Arial,sans-serif";
+ return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Life Certificate</title>'
+ +'<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->'
+ +`<style>@page Section1{size:21cm 29.7cm;margin:1.1cm 1.3cm 1cm 1.3cm}div.Section1{page:Section1}body{font-family:${fam};font-size:${pt}pt;line-height:1.3}p{margin:2pt 0}</style></head><body><div class="Section1" style="font-family:${fam};font-size:${pt}pt">${c.innerHTML}</div></body></html>`;
+}
+$('bword').onclick=()=>{const nm=(v('name')||'certificate').replace(/[^\wঀ-৿-]+/g,'_');
+ const b=new Blob(['﻿'+wordHTML()],{type:'application/msword;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='life-certificate-'+nm+'.doc';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+
 refresh();try{const d=JSON.parse(localStorage.getItem(DK)||'null');if(d)fill(d)}catch(e){}
 render();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
