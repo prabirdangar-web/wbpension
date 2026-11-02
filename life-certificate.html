@@ -285,10 +285,11 @@ const E=(m,x)=>m[x]||'';
 const bxe=on=>`<span class="bx">${on?'✓':'&nbsp;'}</span>`;
 const pk=(cur,arr,sep)=>arr.map(x=>x===cur?`<span class="sel">${x}</span>`:x).join(sep||' / ');
 const PL=()=>E(PRE,v('pre'))||'Shri / Smt. / Kumari';
-function idTable(){return `<table class="kv">
- <tr><td class="k">PPO No. / PPO ID</td><td>${v('ppo')?esc(v('ppo')):'&nbsp;'}${v('ppoid')?' &nbsp;/&nbsp; '+esc(v('ppoid')):''}</td><td class="k">Aadhaar No.</td><td>${esc(v('aadhaar'))||'&nbsp;'}</td></tr>
- <tr><td class="k">Mobile No.</td><td>${esc(v('mobile'))||'&nbsp;'}</td><td class="k">PAN (if any)</td><td>${esc(v('pan'))||'&nbsp;'}</td></tr>
- <tr><td class="k">Bank / Branch</td><td>${esc([v('bank'),v('branch')].filter(Boolean).join(' / '))||'&nbsp;'}</td><td class="k">Account No. / IFSC</td><td>${esc([v('acc'),v('ifsc')].filter(Boolean).join(' / '))||'&nbsp;'}</td></tr>
+function idTable(){const c=x=>esc(v(x))||'&nbsp;';return `<table class="kv">
+ <tr><td class="k">PPO ID</td><td>${c('ppoid')}</td><td class="k">PPO No.</td><td>${c('ppo')}</td></tr>
+ <tr><td class="k">Aadhaar No.</td><td>${c('aadhaar')}</td><td class="k">PAN (if any)</td><td>${c('pan')}</td></tr>
+ <tr><td class="k">Mobile No.</td><td>${c('mobile')}</td><td class="k">Bank / Branch</td><td>${esc([v('bank'),v('branch')].filter(Boolean).join(' / '))||'&nbsp;'}</td></tr>
+ <tr><td class="k">Account No.</td><td>${c('acc')}</td><td class="k">IFSC</td><td>${c('ifsc')}</td></tr>
 </table>`}
 function nameLine(){return `${pk(E(PT,v('ptype')),['Pensioner','Family Pensioner'])} &nbsp;<b>${PL()}</b> ${L(v('name'),'60mm')}`}
 function offBlock(lbl){return `<div class="sig"><div>Place : ${L(v('place1'),'42mm')}<br>Date : ${L(D('date1'),'42mm')}</div>
@@ -356,6 +357,7 @@ function bankHTML(){
  <table class="kv">
  <tr><td class="k">Name of pensioner</td><td colspan="3">${PL()} ${esc(v('name'))||'&nbsp;'}</td></tr>
  <tr><td class="k">Type</td><td>${pk(E(PT,v('ptype')),['Pensioner','Family Pensioner'])}</td><td class="k">PPO No.</td><td>${esc(v('ppo'))||'&nbsp;'}</td></tr>
+ <tr><td class="k">PPO ID</td><td colspan="3">${esc(v('ppoid'))||'&nbsp;'}</td></tr>
  <tr><td class="k">Pension A/c No.</td><td>${esc(v('acc'))||'&nbsp;'}</td><td class="k">IFSC</td><td>${esc(v('ifsc'))||'&nbsp;'}</td></tr>
  <tr><td class="k">Aadhaar No.</td><td>${esc(v('aadhaar'))||'&nbsp;'}</td><td class="k">Mobile No.</td><td>${esc(v('mobile'))||'&nbsp;'}</td></tr>
  </table>
