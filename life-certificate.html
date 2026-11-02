@@ -61,11 +61,23 @@ button.p{background:var(--acc);color:#fff}
   <div id="fields"></div>
   <h2>Print options</h2>
   <label class="chk"><input type="checkbox" id="addl" checked> Include additional certificate for family pensioners</label>
+  <h2>Saved records</h2>
+  <div class="row"><select id="recs"></select></div>
+  <div class="btns" style="margin-top:0">
+   <button class="p" onclick="save()">Save record</button>
+   <button onclick="load()">Load</button>
+   <button onclick="del()">Delete</button>
+  </div>
+  <h2>Move to another computer</h2>
+  <div class="btns" style="margin-top:0">
+   <button onclick="exportF()">Export file</button>
+   <button onclick="$('imp').click()">Import file</button>
+   <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importF(event)">
+  </div>
   <div class="btns">
    <button class="p" onclick="window.print()">Print / Save PDF</button>
-   <button onclick="save()">Save data</button>
-   <button onclick="load()">Load saved</button>
-   <button onclick="clr()">Clear all</button>
+   <button onclick="clr()">Clear form</button>
+  </div>
   </div>
  </div>
  <div class="stage"><div id="sheet"></div></div>
@@ -192,11 +204,25 @@ function render(){
  const sh=$('sheet');sh.innerHTML=h;let fs=14.5;sh.style.fontSize=fs+'px';
  while(sh.scrollHeight>sh.clientHeight+1&&fs>11){fs-=0.25;sh.style.fontSize=fs+'px'}
 }
-function save(){try{const o={};ids.forEach(i=>o[i]=$(i).value);o._addl=$('addl').checked;localStorage.setItem('lifecert',JSON.stringify(o));alert('Data saved in this browser.')}catch(e){alert('Saving is not available here.')}}
-function load(){try{const o=JSON.parse(localStorage.getItem('lifecert')||'null');if(!o){alert('No saved data found.');return}ids.forEach(i=>{if(o[i]!==undefined)$(i).value=o[i]});$('addl').checked=o._addl!==false;render()}catch(e){alert('Could not load saved data.')}}
-function clr(){if(!confirm('Clear all fields?'))return;ids.forEach(i=>$(i).value='');render()}
-document.querySelector('.panel').addEventListener('input',render);
-document.querySelector('.panel').addEventListener('change',render);
+const KEY='lifecert_records',DK='lifecert_draft';
+const getR=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
+const putR=r=>{try{localStorage.setItem(KEY,JSON.stringify(r));return true}catch(e){alert('Saving is not available in this browser.');return false}};
+const cur=()=>{const o={};ids.forEach(i=>o[i]=$(i).value);o._addl=$('addl').checked;return o};
+const fill=o=>{ids.forEach(i=>{$(i).value=o[i]!==undefined?o[i]:''});$('addl').checked=o._addl!==false;render()};
+const key=o=>(o.name||'')+'|'+(o.ppo||'');
+const lbl=o=>(o.name||'(no name)')+(o.ppo?' – '+o.ppo:'');
+function refresh(sel){const r=getR();$('recs').innerHTML=r.length?r.map((o,i)=>`<option value="${i}">${esc(lbl(o))}</option>`).join(''):'<option value="">— no saved records —</option>';if(sel!==undefined)$('recs').value=sel}
+function save(){const o=cur();if(!o.name&&!o.ppo){alert('Enter the name or PPO no. before saving.');return}const r=getR();const ix=r.findIndex(x=>key(x)===key(o));if(ix>=0)r[ix]=o;else r.push(o);if(putR(r)){refresh(ix>=0?ix:r.length-1);alert('Record saved.')}}
+function load(){const o=getR()[$('recs').value];if(!o){alert('No saved record selected.');return}fill(o)}
+function del(){const r=getR(),i=$('recs').value;if(!r[i]){alert('No saved record selected.');return}if(!confirm('Delete "'+lbl(r[i])+'"?'))return;r.splice(i,1);if(putR(r))refresh()}
+function clr(){if(!confirm('Clear the form? Saved records are kept.'))return;fill({});try{localStorage.removeItem(DK)}catch(e){}}
+function exportF(){const r=getR(),o=cur();if((o.name||o.ppo)&&!r.some(x=>key(x)===key(o)))r.push(o);if(!r.length){alert('Nothing to export yet. Fill the form or save a record first.');return}
+ const b=new Blob([JSON.stringify(r,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='life-certificate-data-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function importF(e){const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{let d=JSON.parse(rd.result);if(!Array.isArray(d))d=[d];d=d.filter(x=>x&&typeof x==='object');if(!d.length)throw 0;const r=getR();d.forEach(o=>{const ix=r.findIndex(x=>key(x)===key(o));if(ix>=0)r[ix]=o;else r.push(o)});if(putR(r)){refresh(r.findIndex(x=>key(x)===key(d[0])));fill(d[0]);alert(d.length+' record(s) imported.')}}catch(x){alert('This file could not be read. Choose a file exported from this page.')}e.target.value=''};rd.readAsText(f)}
+function draft(){try{localStorage.setItem(DK,JSON.stringify(cur()))}catch(e){}}
+document.querySelector('.panel').addEventListener('input',()=>{render();draft()});
+document.querySelector('.panel').addEventListener('change',()=>{render();draft()});
+refresh();try{const d=JSON.parse(localStorage.getItem(DK)||'null');if(d)fill(d)}catch(e){}
 render();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
 </script>
