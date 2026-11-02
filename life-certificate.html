@@ -9,7 +9,8 @@
 :root{--ink:#1b2a41;--bg:#eef1f5;--card:#fff;--line:#c9d1dc;--acc:#0f5c4d;--acc2:#e9f3f0}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Noto Sans Bengali','Nirmala UI','Vrinda',sans-serif;background:var(--bg);color:var(--ink)}
-.app{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;padding:16px;align-items:start}
+.app{display:grid;grid-template-columns:minmax(320px,380px) minmax(0,1fr);gap:16px;padding:16px;align-items:start}
+.stage{position:sticky;top:12px;max-height:calc(100vh - 24px)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
 .panel h1{font-size:16px;margin:0 0 4px}
 .panel p.sub{font-size:12px;color:#5b6778;margin:0 0 10px}
@@ -23,7 +24,7 @@ body{margin:0;font-family:'Noto Sans Bengali','Nirmala UI','Vrinda',sans-serif;b
 button{font:inherit;font-size:13px;padding:7px 12px;border-radius:6px;border:1px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}
 button.p{background:var(--acc);color:#fff}
 .chk{display:flex;gap:6px;align-items:center;font-size:12px;margin:4px 0}
-.stage{overflow:auto;display:flex;justify-content:center}
+.stage{overflow:auto;display:flex;justify-content:center;align-items:flex-start}
 #sheet{width:210mm;height:297mm;background:#fff;color:#000;padding:9mm 12mm 8mm;box-shadow:0 2px 14px rgba(0,0,0,.18);font-size:14.5px;line-height:1.55;font-weight:600;overflow:hidden;flex:none}
 #sheet .ttl{text-align:center;font-size:50px;font-weight:800;line-height:1.1;margin:0}
 .hd{display:grid;grid-template-columns:47% 1fr;gap:10px;margin:4px 0 4px}
@@ -50,14 +51,33 @@ button.p{background:var(--acc);color:#fff}
  #sheet{box-shadow:none;margin:0;zoom:1 !important}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-@media(max-width:620px){.app{grid-template-columns:1fr}.panel{position:static;max-height:none}}
+@media(max-width:820px){.app{grid-template-columns:1fr}.panel,.stage{position:static;max-height:none}}
+.fmt{background:var(--acc2);border:1px solid var(--acc);border-radius:6px;padding:8px;margin:0 0 6px}
+.fmt label{font-size:12px;font-weight:700;color:var(--acc);display:block;margin-bottom:3px}
+.fmt select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:13px}
+.fmt small{display:block;font-size:11px;color:#5b6778;margin-top:4px;line-height:1.35}
+#sheet.en{font-family:Arial,Helvetica,sans-serif;font-weight:400;font-size:13px;line-height:1.5}
+#sheet.en b,#sheet.en .ln,#sheet.en .v{font-weight:700}
+#sheet.en .ttl{font-size:30px;letter-spacing:.5px}
+#sheet.en .sub{text-align:center;font-size:12px;margin:2px 0 8px}
+#sheet.en .part{font-weight:700;font-size:14.5px;background:#e8e8e8;border:1px solid #000;padding:2px 8px;margin:9px 0 4px}
+#sheet.en table.kv{width:100%;border-collapse:collapse;margin:4px 0}
+#sheet.en table.kv td{border:1.2px solid #000;padding:3px 7px;vertical-align:top}
+#sheet.en table.kv td.k{width:34%;background:#f3f3f3;font-weight:700}
+#sheet.en .sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px;gap:12px}
+#sheet.en .sig .r{text-align:center;line-height:1.4;min-width:62mm}
+#sheet.en .spec{border:1.2px solid #000;width:62mm;height:15mm;margin-bottom:2px}
+#sheet.en .sel{padding:0 4px}
+#sheet.en p{margin:3px 0;text-align:left}
 </style>
 </head>
 <body>
 <div class="app">
  <div class="panel">
   <h1>জীবিত থাকার শংসাপত্র</h1>
+  <p class="sub" style="margin-bottom:6px"><a href="index.html">← Pension calculator</a></p>
   <p class="sub">Fill in the details; leave any field empty to print a dotted blank line for hand-writing.</p>
+  <div class="fmt"><label for="fmt">Certificate format</label><select id="fmt"></select><small id="fmtnote"></small></div>
   <div id="fields"></div>
   <h2>Print options</h2>
   <label class="chk"><input type="checkbox" id="addl" checked> Include additional certificate for family pensioners</label>
@@ -77,7 +97,6 @@ button.p{background:var(--acc);color:#fff}
   <div class="btns">
    <button class="p" onclick="window.print()">Print / Save PDF</button>
    <button onclick="clr()">Clear form</button>
-  </div>
   </div>
  </div>
  <div class="stage"><div id="sheet"></div></div>
@@ -112,10 +131,15 @@ const F=[
  ['G','2 & 3. Declaration'],
  ['emp','Employed in Govt/other service?','sel',['','হ্যাঁ','না']],
  ['empdet','Office/organisation name & joining date','text'],
+ ['empper','Period of employment (if employed)','text'],
  ['oth','Receiving any other pension?','sel',['','হ্যাঁ','না']],
  ['othppo','PPO no. of other pension','text'],
  ['place2','Place (স্থান) – pensioner','text'],
  ['date2','Date (তাং)','date'],
+ ['G','Certifying officer (SBI / Central format, bank format)'],
+ ['offname','Name of certifying officer','text'],
+ ['offdes','Designation of certifying officer','text'],
+ ['pbank','Pension paid by (bank / treasury name)','text'],
  ['G','Additional certificate (family pensioners)'],
  ['fam','Family pension category','sel',['',...FP]],
  ['yr','Year of November (e.g. 2025)','text'],
@@ -143,7 +167,7 @@ const bx=on=>`<span class="bx">${on?'✓':'&nbsp;'}</span>`;
 const pick=(cur,arr)=>arr.map(x=>x===cur?`<span class="sel">${x}</span>`:x).join(' / ');
 const field=(lbl,id,w)=>`${lbl}${L(v(id),w)}`;
 
-function render(){
+function bnHTML(){
  const c=v('cls'),fm=v('fam'),y=parseInt(v('yr'));
  const y2=isNaN(y)?'':y+1;
  const hindi=v('caste');
@@ -201,17 +225,126 @@ function render(){
   <div class="r" style="text-align:left"><div class="sp"></div>স্বাক্ষর ${L('','60mm')}<br>পদের নাম ${L(v('wpos'),'60mm')}<div style="text-align:center">(গেজেটেড অফিসার / ব্যাঙ্ক ম্যানেজার / প্রধান / কাউন্সিলার /<br>বা কোনো বিশেষ ব্যক্তি)</div></div>
  </div>`;
  }
- const sh=$('sheet');sh.style.zoom=1;sh.innerHTML=h;let fs=14.5;sh.style.fontSize=fs+'px';
- while(sh.scrollHeight>sh.clientHeight+1&&fs>11){fs-=0.25;sh.style.fontSize=fs+'px'}
+ return h}
+
+/* ---------- English formats ---------- */
+const FMS=[
+ ['wb-bn','West Bengal Treasury / Pension – Bengali (original)','Standard West Bengal pensioner Life Certificate with declarations and family-pensioner addendum (Bengali, one A4 page).'],
+ ['wb-en','West Bengal Treasury / Pension – English','Same content as the Bengali form, in English. Use where the Treasury (e.g. Bankura) or bank accepts English.'],
+ ['sbi','SBI / Central Govt format – Life + Non-employment + Non-remarriage','Three-part format used by SBI and central pension offices: A. Life Certificate, B. Non-employment, C. Re-marriage / Non-marriage.'],
+ ['bank','Simple Bank Life Certificate (any bank)','One-part certificate: pensioner details with Gazetted Officer / Bank Manager certification and pensioner signature.']
+];
+const fm=$('fmt');FMS.forEach(f=>fm.insertAdjacentHTML('beforeend',`<option value="${f[0]}">${f[1]}</option>`));
+ids.push('fmt');
+const PRE={'শ্রী':'Shri','শ্রীমতী':'Smt.','কুমারী':'Kumari'};
+const PT={'পেনশনার':'Pensioner','পারিবারিক পেনশনার':'Family Pensioner'};
+const YN={'হ্যাঁ':'Yes','না':'No'};
+const CE={'রাজ্য সরকারী':'State Govt.','রাজ্য সরকারী পারিবারিক':'State Govt. Family','স্কুল বা কলেজ':'School / College','পঞ্চায়েত':'Panchayat','ভিন্ন রাজ্য':'Other State','অন্যান্য':'Others'};
+const CAE={'হিন্দু':'Hindu','মুসলিম':'Muslim','অন্যান্য':'Others'};
+const FPE={'পারিবারিক পেনশন':'Family pension','অবিবাহিত কন্যা':'Unmarried daughter','বিধবা কন্যা':'Widowed daughter','নাবালিকা কন্যা':'Minor daughter','নাবালক পুত্র':'Minor son','শারীরিক প্রতিবন্ধী':'Physically disabled'};
+const MAE={'বিবাহ করেছি':'have married / re-married','করি নাই':'have not married / re-married'};
+const E=(m,x)=>m[x]||'';
+const bxe=on=>`<span class="bx">${on?'✓':'&nbsp;'}</span>`;
+const pk=(cur,arr,sep)=>arr.map(x=>x===cur?`<span class="sel">${x}</span>`:x).join(sep||' / ');
+const PL=()=>E(PRE,v('pre'))||'Shri / Smt. / Kumari';
+function idTable(){return `<table class="kv">
+ <tr><td class="k">PPO No. / PPO ID</td><td>${v('ppo')?esc(v('ppo')):'&nbsp;'}${v('ppoid')?' &nbsp;/&nbsp; '+esc(v('ppoid')):''}</td><td class="k">Aadhaar No.</td><td>${esc(v('aadhaar'))||'&nbsp;'}</td></tr>
+ <tr><td class="k">Mobile No.</td><td>${esc(v('mobile'))||'&nbsp;'}</td><td class="k">PAN (if any)</td><td>${esc(v('pan'))||'&nbsp;'}</td></tr>
+ <tr><td class="k">Bank / Branch</td><td>${esc([v('bank'),v('branch')].filter(Boolean).join(' / '))||'&nbsp;'}</td><td class="k">Account No. / IFSC</td><td>${esc([v('acc'),v('ifsc')].filter(Boolean).join(' / '))||'&nbsp;'}</td></tr>
+</table>`}
+function nameLine(){return `${pk(E(PT,v('ptype')),['Pensioner','Family Pensioner'])} &nbsp;<b>${PL()}</b> ${L(v('name'),'60mm')}`}
+function offBlock(lbl){return `<div class="sig"><div>Place : ${L(v('place1'),'42mm')}<br>Date : ${L(D('date1'),'42mm')}</div>
+ <div class="r"><div class="sp"></div>${L('','56mm')}<br>Signature of ${lbl}<br>Name : ${L(v('offname'),'42mm')}<br>Designation : ${L(v('offdes'),'38mm')}<br><i>(with office seal)</i></div></div>`}
+function pensSig(pl,dt){return `<div class="sig"><div>Place : ${L(pl,'42mm')}<br>Date : ${L(dt,'42mm')}</div>
+ <div class="r"><div class="sp"></div>${L('','56mm')}<br>Signature / Thumb impression<br>of ${E(PT,v('ptype'))||'Pensioner / Family Pensioner'}<br>PPO No. ${L(v('ppo'),'34mm')}</div></div>`}
+function empText(){const e=v('emp');
+ if(e==='না')return `<p>(1) I have <b>not</b> been in receipt of any remuneration for service under the Central / State Government, a Government undertaking or a local fund during the period November ${L(v('yr'),'16mm')} to October ${L(v('yr')?String(+v('yr')+1):'','16mm')}.</p>`;
+ if(e==='হ্যাঁ')return `<p>(2) I have been employed / re-employed in ${L(v('empdet'),'90mm')} and drew emoluments for the period ${L(v('empper'),'50mm')}.</p>`;
+ return `<p>(1) I have <b>not</b> been in receipt of any remuneration for service under the Central / State Government, a Government undertaking or a local fund during the period November ${L(v('yr'),'16mm')} to October ${L(v('yr')?String(+v('yr')+1):'','16mm')}.</p><p><b>OR</b> (2) I have been employed / re-employed in ${L(v('empdet'),'90mm')} and drew emoluments for the period ${L(v('empper'),'50mm')}. <i>(strike out whichever is not applicable)</i></p>`}
+
+function wbEnHTML(){
+ const c=v('cls'),fmv=v('fam'),y=parseInt(v('yr')),y2=isNaN(y)?'':y+1;
+ let h=`<div class="ttl">LIFE CERTIFICATE</div>
+ <div class="sub">To be submitted every year in November &nbsp;|&nbsp; Applicable to all pensioners</div>
+ ${idTable()}
+ <div>Caste : ${Object.keys(CAE).map(k=>`${CAE[k]} ${bxe(v('caste')===k)}`).join(' / ')}</div>
+ <div>Pension category (tick whichever applies) : ${CL.map(x=>`${CE[x]} ${bxe(c===x)}`).join(' / ')}</div>
+ <div class="part">1. Life Certificate</div>
+ <p>Certified that ${nameLine()}, holder of PPO No. ${L(v('ppo'),'44mm')}, is alive as on this date.</p>
+ ${offBlock('Gazetted Officer / Bank Manager')}
+ <div class="part">2. Declaration regarding employment</div>
+ <p>Have you been employed in any State Government / Central Government / other organisation? <b>(${pk(E(YN,v('emp')),['Yes','No'])})</b></p>
+ <p>If yes, name of the office / organisation and date of joining : ${L(v('empdet'),'80mm')}</p>
+ <div class="part">3. Other pension</div>
+ <p>Do you receive any other pension? <b>(${pk(E(YN,v('oth')),['Yes','No'])})</b> &nbsp; If yes, PPO No. ${L(v('othppo'),'44mm')}<br><i>(In that case a separate additional Life Certificate must be submitted.)</i></p>
+ ${pensSig(v('place2'),D('date2'))}`;
+ if($('addl').checked){h+=`
+ <div class="part" style="text-align:center">Additional certificate – applicable to Family Pensioners only</div>
+ <div>Category of family pension (tick) : ${FP.map((x,i)=>`${i<5?(i+1)+'. ':''}${FPE[x]} ${bxe(fmv===x)}`).join(' &nbsp;')}</div>
+ <p><b>For categories 1 – 4:</b> I declare that between November ${L(y?String(y):'','20mm')} and October ${L(y2?String(y2):'','20mm')} I <b>(${pk(E(MAE,v('mar')),['have married / re-married','have not married / re-married'],' &nbsp;<i>OR</i>&nbsp; ')})</b>. I shall inform the Treasury Officer and the Bank Manager immediately if I marry / re-marry.</p>
+ ${pensSig(v('place3'),D('date3'))}
+ <p>The above declaration is true to the best of my knowledge and belief.</p>
+ <div class="sig"><div>Date : ${L(D('date4'),'42mm')}</div><div class="r"><div class="sp"></div>${L('','56mm')}<br>Signature<br>Designation : ${L(v('wpos'),'40mm')}<br><small>(Gazetted Officer / Bank Manager / Head / Councillor / well-known person)</small></div></div>`}
+ return h}
+
+function sbiHTML(){
+ const y=parseInt(v('yr')),y2=isNaN(y)?'':y+1;
+ const yrs=`November ${L(v('yr'),'16mm')} to October ${L(y2?String(y2):'','16mm')}`;
+ let h=`<div class="ttl">LIFE CERTIFICATE</div>
+ <div class="sub">Annual Life, Non-Employment &amp; Non-Remarriage Certificate for Pensioners / Family Pensioners<br>(Pension paid through ${L(v('pbank')||v('bank'),'70mm')})</div>
+ ${idTable()}
+ <div class="part">A. Life Certificate</div>
+ <p>Certified that I have seen the ${E(PT,v('ptype'))||'pensioner'} <b>${PL()}</b> ${L(v('name'),'62mm')} (PPO No. ${L(v('ppo'),'38mm')}; Savings Bank A/c No. ${L(v('acc'),'42mm')}) who has signed / affixed his / her thumb impression in my presence, and that he / she is alive on this date.</p>
+ <div class="sig"><div><div class="spec"></div><small>Specimen signature / thumb impression of pensioner</small></div>
+ <div class="r"><div class="sp"></div>${L('','56mm')}<br>Signature of authorised officer<br>Name : ${L(v('offname'),'42mm')}<br>Designation : ${L(v('offdes'),'38mm')}<br>Place : ${L(v('place1'),'20mm')} &nbsp;Date : ${L(D('date1'),'22mm')}<br><i>(seal)</i></div></div>
+ <div class="part">B. Non-Employment Certificate</div>
+ <p>I, ${L(v('name'),'70mm')} (PPO No. ${L(v('ppo'),'38mm')}), hereby declare that (strike out whichever is not applicable):</p>
+ ${empText()}
+ <p>(3) I have not accepted employment under any non-Indian Government, with or without the sanction of the pension-sanctioning authority <i>(Class I officers only)</i>.</p>
+ ${pensSig(v('place2'),D('date2'))}
+ <div class="part">C. Certificate of Re-marriage / Non-marriage <span style="font-weight:400">(family pensioners)</span></div>
+ <p>I declare that I have <b>(${pk(E({'বিবাহ করেছি':'married / re-married','করি নাই':'not married / re-married'},v('mar')),['not married / re-married','married / re-married'],' &nbsp;<i>OR</i>&nbsp; ')})</b> during the twelve months ending October ${L(y2?String(y2):'','16mm')}. I shall inform the pension-paying authority immediately if I marry / re-marry.</p>
+ ${pensSig(v('place3'),D('date3'))}
+ <p><b>Attestation :</b> The above declaration is correct to the best of my knowledge and belief.</p>
+ <div class="sig"><div>Place / Date : ${L(D('date4'),'40mm')}</div><div class="r"><div class="sp"></div>${L('','56mm')}<br>Signature<br>Name &amp; designation : ${L(v('wpos'),'38mm')}</div></div>`;
+ return h}
+
+function bankHTML(){
+ const y=parseInt(v('yr'));
+ return `<div class="ttl">LIFE CERTIFICATE</div>
+ <div class="sub">(Annual Certificate for Pension) &nbsp;|&nbsp; ${y?'For the year '+y:'Year '+L('','18mm')}</div>
+ <p style="text-align:left">To,<br>The Branch Manager / Treasury Officer,<br>${L(v('bank'),'70mm')} &nbsp; Branch : ${L(v('branch'),'50mm')}</p>
+ <div class="part">Pensioner's details</div>
+ <table class="kv">
+ <tr><td class="k">Name of pensioner</td><td colspan="3">${PL()} ${esc(v('name'))||'&nbsp;'}</td></tr>
+ <tr><td class="k">Type</td><td>${pk(E(PT,v('ptype')),['Pensioner','Family Pensioner'])}</td><td class="k">PPO No.</td><td>${esc(v('ppo'))||'&nbsp;'}</td></tr>
+ <tr><td class="k">Pension A/c No.</td><td>${esc(v('acc'))||'&nbsp;'}</td><td class="k">IFSC</td><td>${esc(v('ifsc'))||'&nbsp;'}</td></tr>
+ <tr><td class="k">Aadhaar No.</td><td>${esc(v('aadhaar'))||'&nbsp;'}</td><td class="k">Mobile No.</td><td>${esc(v('mobile'))||'&nbsp;'}</td></tr>
+ </table>
+ <div class="part">Declaration by the pensioner</div>
+ <p>I, ${L(v('name'),'70mm')}, hereby declare that I am alive as on the date given below. I am not in re-employment under any Government / organisation and I am not receiving any other pension, except as stated here : ${L(v('empdet')||v('othppo'),'60mm')}. If I marry / re-marry (family pensioners), I shall inform the bank / Treasury immediately.</p>
+ ${pensSig(v('place2'),D('date2'))}
+ <div class="part">Certification</div>
+ <p>Certified that I have personally verified the identity of the above-named pensioner, who has signed / affixed thumb impression in my presence, and that he / she is alive on this date.</p>
+ ${offBlock('Gazetted Officer / Bank Manager')}
+ <p><small>Bank use : Verified against records &nbsp;☐ &nbsp; Jeevan Pramaan / physical certificate received on ${L('','30mm')} &nbsp; Entered by ${L('','30mm')}</small></p>`}
+
+function render(){
+ const f=v('fmt')||'wb-bn';
+ const h=f==='wb-en'?wbEnHTML():f==='sbi'?sbiHTML():f==='bank'?bankHTML():bnHTML();
+ const sh=$('sheet');sh.classList.toggle('en',f!=='wb-bn');
+ const nt=FMS.find(x=>x[0]===f);$('fmtnote').textContent=nt?nt[2]:'';
+ sh.style.zoom=1;sh.innerHTML=h;let fs=f==='wb-bn'?14.5:f==='bank'?15.5:13;sh.style.fontSize=fs+'px';
+ while(sh.scrollHeight>sh.clientHeight+1&&fs>8.5){fs-=0.25;sh.style.fontSize=fs+'px'}
  fitView();
 }
-function fitView(){const sh=$('sheet'),st=document.querySelector('.stage');sh.style.zoom=1;const w=sh.offsetWidth,a=st.clientWidth-6;sh.style.zoom=a<w?Math.max(.3,a/w):1}
+function fitView(){const sh=$('sheet'),st=document.querySelector('.stage');sh.style.zoom=1;const w=sh.offsetWidth,h=sh.offsetHeight,a=st.clientWidth-6;let z=a<w?a/w:1;if(window.innerWidth>820)z=Math.min(z,(window.innerHeight-28)/h);sh.style.zoom=Math.max(.3,z)}
 window.addEventListener('resize',fitView);
 const KEY='lifecert_records',DK='lifecert_draft';
 const getR=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
 const putR=r=>{try{localStorage.setItem(KEY,JSON.stringify(r));return true}catch(e){alert('Saving is not available in this browser.');return false}};
 const cur=()=>{const o={};ids.forEach(i=>o[i]=$(i).value);o._addl=$('addl').checked;return o};
-const fill=o=>{ids.forEach(i=>{$(i).value=o[i]!==undefined?o[i]:''});$('addl').checked=o._addl!==false;render()};
+const fill=o=>{ids.forEach(i=>{$(i).value=o[i]!==undefined?o[i]:''});if(!$('fmt').value)$('fmt').selectedIndex=0;$('addl').checked=o._addl!==false;render()};
 const key=o=>(o.name||'')+'|'+(o.ppo||'');
 const lbl=o=>(o.name||'(no name)')+(o.ppo?' – '+o.ppo:'');
 function refresh(sel){const r=getR();$('recs').innerHTML=r.length?r.map((o,i)=>`<option value="${i}">${esc(lbl(o))}</option>`).join(''):'<option value="">— no saved records —</option>';if(sel!==undefined)$('recs').value=sel}

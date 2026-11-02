@@ -28,7 +28,7 @@
         }
 
         .container {
-            max-width: 950px;
+            max-width: 1500px;
             margin: 0 auto;
             background: #ffffff;
             padding: 30px;
@@ -57,15 +57,42 @@
             font-weight: 600;
         }
 
+        /* Data entry (left) and output (right) side by side */
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(380px, 5fr) minmax(0, 6fr);
+            gap: 24px;
+            align-items: start;
+        }
+        .entry-pane, .output-pane { min-width: 0; }
+        .entry-pane {
+            position: sticky; top: 12px;
+            max-height: calc(100vh - 24px); overflow: auto;
+            padding-right: 8px;
+        }
+        .pane-title {
+            font-size: 16px; font-weight: 700; color: var(--primary);
+            margin: 0 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--primary);
+        }
+        .placeholder {
+            border: 2px dashed #cbd5e1; border-radius: 8px; padding: 40px 20px;
+            text-align: center; color: #6b7280; font-size: 15px;
+        }
+
         .grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 25px;
+            gap: 16px;
+            margin-bottom: 15px;
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 1100px) {
             .grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 900px) {
+            .layout { grid-template-columns: 1fr; }
+            .entry-pane { position: static; max-height: none; overflow: visible; padding-right: 0; }
+            .container { padding: 16px; }
         }
 
         .form-group {
@@ -136,7 +163,7 @@
         .btn-pdf:hover { background-color: #047857; }
 
         .results-section {
-            margin-top: 30px;
+            margin-top: 0;
             display: none;
         }
 
@@ -207,7 +234,8 @@
         @media print {
             body { background: white; padding: 0; color: black; }
             .container { box-shadow: none; max-width: 100%; padding: 0; }
-            .grid, .btn-container, .page-links { display: none !important; }
+            .entry-pane, .placeholder, .btn-container, .page-links, .pane-title { display: none !important; }
+            .layout { display: block; }
             .results-section { display: block !important; }
             .note { border-left: 2px solid black; background: none; }
             th { background-color: #f3f4f6 !important; color: black !important; }
@@ -223,9 +251,12 @@
     </div>
 
     <div class="page-links">
-        <a href="life-certificate.html">জীবিত থাকার শংসাপত্র (Life Certificate) →</a>
+        <a href="life-certificate.html">জীবিত থাকার শংসাপত্র (Life Certificate) — SBI / Treasury / WB ফরম্যাট →</a>
     </div>
 
+    <div class="layout">
+    <div class="entry-pane">
+    <div class="pane-title">তথ্য প্রদান (Data Entry)</div>
     <div class="grid">
         <div class="section-title">১. कर्मचारी এবং চাকুরিকালীন তথ্যাদি (Personal & Service Profile)</div>
         <div class="form-group">
@@ -282,7 +313,11 @@
             <button class="btn btn-pdf" id="pdfBtn" onclick="generatePDF()">PDF ডকুমেন্ট ডাউনলোড করুন (Generate PDF)</button>
         </div>
     </div>
+    </div><!-- /entry-pane -->
 
+    <div class="output-pane">
+    <div class="pane-title">ফলাফল (Output)</div>
+    <div class="placeholder" id="placeholder">বাঁ দিকের ফর্মে তথ্য পূরণ করে <b>পেনশন গণনা করুন</b> চাপুন — ফলাফল এখানে দেখা যাবে।</div>
     <div class="results-section" id="resultsSection">
         <div class="results-header">অফিশিয়াল পেনশন ও আর্থিক সুবিধা বিবরণী (Audit Statement)</div>
         <table>
@@ -343,10 +378,16 @@
             ৩. <strong>মাসিক নেট পেনশন হিসাব:</strong> <code>(মূল বেসিক পেনশন + পেনশনের DA + চিকিৎসা ভাতা) - কমিউটেড বেসিক অংশ</code>।
         </div>
     </div>
+    </div><!-- /output-pane -->
+    </div><!-- /layout -->
 </div>
 
 <script>
     let calculatedDORDate = null;
+    let calculated = false;
+    // once calculated, keep the output in step with the form
+    document.querySelector('.entry-pane').addEventListener('input', () => { if (calculated) calculateBenefits(true); });
+    document.querySelector('.entry-pane').addEventListener('change', () => { if (calculated) calculateBenefits(true); });
 
     function autoCalculateDates() {
         const dobInput = document.getElementById('dob').value;
@@ -375,7 +416,8 @@
         document.getElementById('dor').value = `${dd}-${mm}-${yyyy}`;
     }
 
-    function calculateBenefits() {
+    function calculateBenefits(auto) {
+        const alertFn = auto === true ? () => {} : (m) => alert(m);
         const name = document.getElementById('empName').value;
         const designation = document.getElementById('designation').value;
         const dojInput = document.getElementById('doj').value;
@@ -386,11 +428,11 @@
         const lwp = parseInt(document.getElementById('lwpDays').value) || 0;
 
         if (!name || !designation || !dojInput || !calculatedDORDate) {
-            alert("অনুগ্রহ করে কর্মচারীর নাম, পদবী, জন্মতারিখ এবং চাকুরিতে যোগদানের তারিখ সঠিকভাবে পূরণ করুন।");
+            alertFn("অনুগ্রহ করে কর্মচারীর নাম, পদবী, জন্মতারিখ এবং চাকুরিতে যোগদানের তারিখ সঠিকভাবে পূরণ করুন।");
             return;
         }
         if (lastBasic <= 0) {
-            alert("দয়া করে সঠিক শেষ উত্তোলিত মূল বেতন (Basic Pay) ইনপুট করুন।");
+            alertFn("দয়া করে সঠিক শেষ উত্তোলিত মূল বেতন (Basic Pay) ইনপুট করুন।");
             return;
         }
 
@@ -405,7 +447,7 @@
         }
 
         if (start >= end) {
-            alert("ভুল তথ্য: ছুটির দিন বাদ দেওয়ার পর যোগদানের তারিখ অবসরের তারিখের সমান বা বেশি হয়ে যাচ্ছে।");
+            alertFn("ভুল তথ্য: ছুটির দিন বাদ দেওয়ার পর যোগদানের তারিখ অবসরের তারিখের সমান বা বেশি হয়ে যাচ্ছে।");
             return;
         }
 
@@ -483,9 +525,12 @@
         document.getElementById('resCvp').innerText = `কমিউটেশন ফ্যাক্টর: ${factor} | সর্বমোট এককালীন প্রাপ্ত অর্থ: ₹${cvp.toLocaleString('en-IN')}`;
 
         document.getElementById('resultsSection').style.display = 'block';
+        document.getElementById('placeholder').style.display = 'none';
         document.getElementById('pdfBtn').style.display = 'inline-block';
-        
-        document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        calculated = true;
+        if (auto !== true && window.innerWidth <= 900) {
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        }
     }
 
     function generatePDF() {
