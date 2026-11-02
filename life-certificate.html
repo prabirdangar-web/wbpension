@@ -9,7 +9,7 @@
 :root{--ink:#1b2a41;--bg:#eef1f5;--card:#fff;--line:#c9d1dc;--acc:#0f5c4d;--acc2:#e9f3f0}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Noto Sans Bengali','Nirmala UI','Vrinda',sans-serif;background:var(--bg);color:var(--ink)}
-.app{display:grid;grid-template-columns:360px 1fr;gap:16px;padding:16px;align-items:start}
+.app{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;padding:16px;align-items:start}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
 .panel h1{font-size:16px;margin:0 0 4px}
 .panel p.sub{font-size:12px;color:#5b6778;margin:0 0 10px}
@@ -47,10 +47,10 @@ button.p{background:var(--acc);color:#fff}
  .app{display:block;padding:0}
  .panel{display:none}
  .stage{display:block;overflow:visible}
- #sheet{box-shadow:none;margin:0}
+ #sheet{box-shadow:none;margin:0;zoom:1 !important}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-@media(max-width:900px){.app{grid-template-columns:1fr}.panel{position:static;max-height:none}}
+@media(max-width:620px){.app{grid-template-columns:1fr}.panel{position:static;max-height:none}}
 </style>
 </head>
 <body>
@@ -201,9 +201,12 @@ function render(){
   <div class="r" style="text-align:left"><div class="sp"></div>স্বাক্ষর ${L('','60mm')}<br>পদের নাম ${L(v('wpos'),'60mm')}<div style="text-align:center">(গেজেটেড অফিসার / ব্যাঙ্ক ম্যানেজার / প্রধান / কাউন্সিলার /<br>বা কোনো বিশেষ ব্যক্তি)</div></div>
  </div>`;
  }
- const sh=$('sheet');sh.innerHTML=h;let fs=14.5;sh.style.fontSize=fs+'px';
+ const sh=$('sheet');sh.style.zoom=1;sh.innerHTML=h;let fs=14.5;sh.style.fontSize=fs+'px';
  while(sh.scrollHeight>sh.clientHeight+1&&fs>11){fs-=0.25;sh.style.fontSize=fs+'px'}
+ fitView();
 }
+function fitView(){const sh=$('sheet'),st=document.querySelector('.stage');sh.style.zoom=1;const w=sh.offsetWidth,a=st.clientWidth-6;sh.style.zoom=a<w?Math.max(.3,a/w):1}
+window.addEventListener('resize',fitView);
 const KEY='lifecert_records',DK='lifecert_draft';
 const getR=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
 const putR=r=>{try{localStorage.setItem(KEY,JSON.stringify(r));return true}catch(e){alert('Saving is not available in this browser.');return false}};
