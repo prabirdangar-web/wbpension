@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Pension Claim (Spouse) – Ajit Kumar Nandi</title>
+<style>
+:root{--b:#1a4d8f;--bg:#f3f6fb;--t:#1b2433}
+*{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--t);margin:0}
+header{background:var(--b);color:#fff;padding:12px 18px}header h1{margin:0;font-size:18px}header small{opacity:.85}
+.wrap{max-width:1100px;margin:auto;padding:14px;display:grid;grid-template-columns:380px 1fr;gap:14px}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:8px;padding:12px;box-shadow:0 1px 4px #0002;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:14px;color:var(--b);border-bottom:1px solid #dde;padding-bottom:4px}
+label{display:block;font-size:11px;font-weight:600;margin:6px 0 2px}
+input,select,textarea{width:100%;padding:6px;border:1px solid #bcc6d6;border-radius:5px;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button,.btn{background:#fff;border:1px solid var(--b);color:var(--b);padding:6px 10px;border-radius:5px;cursor:pointer;font-size:13px}
+.tabs button.on,.btn.p{background:var(--b);color:#fff}
+.paper{background:#fff;padding:28px 34px;font:14px/1.6 "Times New Roman",serif;min-height:600px;box-shadow:0 1px 4px #0002}
+.paper h2{text-align:center;font-size:16px;text-decoration:underline;margin:6px 0 14px}
+.paper table{border-collapse:collapse;width:100%;margin:8px 0}.paper td,.paper th{border:1px solid #000;padding:4px 7px;font-size:13px;vertical-align:top}
+.sig{display:flex;justify-content:space-between;margin-top:46px}.r{text-align:right}.c{text-align:center}
+.doc{display:none}.doc.on{display:block}
+@media print{header,.ctl,.tabs,.noprint{display:none!important}.wrap{display:block;padding:0}.paper{box-shadow:none;padding:0}body{background:#fff}.doc{page-break-after:always}}
+</style></head><body>
+<header><h1>Family Pension Claim Generator – Spouse (with Treasury Intimation)</h1><small>Taldangra Fulmati High School · TFHS Portal tool · <a href="index.html" style="color:#fff">← Pension calculator</a> · <a href="life-certificate.html" style="color:#fff">Life Certificate</a></small></header>
+<div class="wrap">
+<div class="ctl">
+<div class="card"><h3>Deceased (Pensioner / Employee)</h3>
+<label>Name</label><input id="dName" value="Ajit Kumar Nandi">
+<label>Father's name</label><input id="dFather" value="Late Panchanan Nandi">
+<label>Date of birth</label><input id="dDob" type="date">
+<label>Date of death</label><input id="dDod" type="date" value="2026-10-13">
+<label>Age at death</label><input id="dAge" value="75 years">
+<label>Place of death</label><input id="dPlace" value="Tata Medical Center, New Town, North 24 Parganas, WB">
+<label>Last designation / School</label><input id="dDesig" value="Assistant Teacher, Chakshyampur J.P. High School">
+<label>Date of retirement</label><input id="dDor" type="date" value="2011-07-31">
+<label>PPO No. / Pension No.</label><input id="dPpo" value="SEC/S/BNK/00496/2011">
+<label>PPO date</label><input id="dPpoDt" type="date">
+<label>Treasury / Pension paying office</label><input id="dTre" value="Khatra Sub-Treasury"><label>Appointment approval – Memo No.</label><input id="aMemo" value="3576/S"><label>Memo date</label><input id="aMemoDt" type="date" value="1985-12-30"><label>Appointed w.e.f.</label><input id="aFrom" type="date" value="1985-11-18"><label>Approved by</label><input id="aAuth" value="District Inspector of Schools (Secondary Education), Bankura"><label>Hospital / doctor record</label><input id="dHosp" value="Tata Medical Center, Kolkata"><label>Death certificate status</label><select id="cStat"><option value="E">Enclosed (received)</option><option value="A">Awaited – to be submitted later</option></select>
+<label>Pension last drawn up to (month)</label><input id="dLast" placeholder="e.g. September 2026"></div>
+<div class="card"><h3>Death Certificate</h3>
+<label>Certificate No.</label><input id="cNo" value="D/2026/0559424">
+<label>Date of registration</label><input id="cReg" type="date" value="2026-11-18">
+<label>Date of issue</label><input id="cIss" type="date" value="2026-11-18">
+<label>Issuing authority</label><input id="cAuth" value="Registrar (B&D), New Town Kolkata Development Authority"></div>
+<div class="card"><h3>Claimant (Spouse)</h3>
+<label>Name</label><input id="sName" value="Kajal Nandi">
+<label>Date of birth</label><input id="sDob" type="date">
+<label>Relationship</label><input id="sRel" value="Wife / Surviving spouse">
+<label>Marriage date (optional)</label><input id="sMar" type="date">
+<label>Address</label><textarea id="sAddr" rows="3">Vill. & P.O. Taldangra (Chenchurya), P.S. Taldangra, Dist. Bankura, West Bengal – 722152</textarea>
+<label>Mobile</label><input id="sMob" placeholder="10-digit mobile">
+<label>Email</label><input id="sMail" value="ajitnandi1951@gmail.com">
+<label>PAN</label><input id="sPan" placeholder="Claimant PAN">
+<label>Aadhaar (last 4 only)</label><input id="sAad" maxlength="4">
+<label>Remarriage?</label><select id="sRem"><option>No</option><option>Yes</option></select>
+<label>Other family pension / pension drawn by claimant?</label><input id="sOth" value="None">
+<label>Eligible children (name, DOB; blank if none)</label><textarea id="sKids" rows="2"></textarea></div>
+<div class="card"><h3>Son (only son – legal heir)</h3><label>Name</label><input id="kName" value="Rudra Nandi"><label>Relationship</label><input id="kRel" value="Only son"><label>Date of birth</label><input id="kDob" type="date"><label>Mobile</label><input id="kMob" placeholder="10-digit mobile"><label>Address (if different)</label><input id="kAddr" placeholder="blank = same as claimant"></div>
+<div class="card"><h3>Bank Account (joint – either or survivor)</h3>
+<label>Bank / Branch</label><input id="bBank" value="State Bank of India, Taldangra Branch">
+<label>Account holders</label><input id="bHold" value="Ajit Kumar Nandi & Kajal Nandi">
+<label>Account No.</label><input id="bAc" value="32143405702">
+<label>IFSC</label><input id="bIfsc" value="SBIN0012397">
+<label>MICR</label><input id="bMicr" value="722002383">
+<label>CIF No.</label><input id="bCif" value="86073703690">
+<label>Account type / opened</label><input id="bType" value="Regular Savings, opened 16/01/2012">
+<label>Mode of operation</label><input id="bMop" value="Either or Survivor"><label>Branch manager address line</label><input id="bAddr" value="Vill. & P.O. Taldangra, Dist. Bankura – 722152 (Branch Code 12397)"></div>
+<div class="card"><h3>Addressed to</h3>
+<label>Authority</label><input id="to" value="The Treasury Officer / Pension Sanctioning Authority, Khatra Sub-Treasury, Bankura">
+<label>Through</label><input id="thru" value="The Head of the Institution, Taldangra Fulmati High School (H.S.), Taldangra, Bankura">
+<label>Place</label><input id="place" value="Taldangra"><label>Date</label><input id="date" type="date">
+<button class="btn" onclick="clr()" style="margin-top:8px">Clear saved data</button></div>
+</div>
+<div>
+<div class="tabs"><button onclick="show(0)" class="on">1. Treasury Intimation</button><button onclick="show(1)">2. Application</button><button onclick="show(2)">3. Declaration</button><button onclick="show(3)">4. Bank Mandate</button><button onclick="show(4)">5. Checklist</button><button onclick="show(5)">6. Bank Letter</button><button onclick="show(6)">7. Son's NOC</button><button class="btn p" onclick="window.print()">🖨 Print this</button></div>
+<div id="out"></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id),V=id=>($(id)?.value||'').trim()||'__________';
+const D=id=>{const v=$(id).value;if(!v)return'__________';const[y,m,d]=v.split('-');return`${d}/${m}/${y}`};
+const ids=[...document.querySelectorAll('input,select,textarea')].map(e=>e.id);
+const hd=()=>`<p class="r">Date: ${D('date')}<br>Place: ${V('place')}</p><p>To<br><b>${V('to')}</b><br>Through: ${V('thru')}</p>`;
+const sg=()=>`<div class="sig"><div>Witness 1: ____________<br>Witness 2: ____________</div><div class="c">__________________<br>(${V('sName')})<br>Signature / LTI of Claimant</div></div>`;
+function render(){
+const dec=`${V('dName')}, S/o ${V('dFather')}`;
+const son=`${V('kName')} (${V('kRel')})`;
+const ap=`His appointment was approved by the ${V('aAuth')}, vide Memo No. ${V('aMemo')} dated ${D('aMemoDt')} (appointment from ${D('aFrom')}).`;
+const stopDt=(()=>{const v=$('dDod').value;if(!v)return'__________';const d=new Date(v);d.setDate(d.getDate()+1);return d.toLocaleDateString('en-GB')})();
+const dcTxt=$('cStat').value==='E'?`The Death Certificate No. ${V('cNo')} dated ${D('cIss')}, issued by ${V('cAuth')}, is enclosed (attested copy).`:`The death certificate is being obtained from the registering authority and is delayed; a copy of the hospital / doctor's record is enclosed as interim proof. I shall submit the registered death certificate immediately on receipt.`;
+const docs=[
+`<p class="r">Date: ${D('date')}<br>Place: ${V('place')}</p><p><b>To</b><br>${V('to')}</p>
+<p><b>Subject: Intimation of death of pensioner and application for commencement of family pension. Pensioner: Late ${V('dName')}, ${V('dDesig')}, retired ${D('dDor')}. PPO No. ${V('dPpo')}.</b></p>
+<p><b>Sir,</b></p>
+<p>I beg to state that my husband, Late <b>${V('dName')}</b>, ${V('dDesig')}, retired from service on ${D('dDor')} and was drawing pension from ${V('dTre')} under PPO No. ${V('dPpo')}, Pension Account No. ${V('bAc')}, ${V('bBank')}, IFSC ${V('bIfsc')}.</p>
+<p>He expired on <b>${D('dDod')}</b> at ${V('dHosp')}. ${dcTxt}</p>
+<p>I therefore request you to:</p>
+<ol><li>Record his death and stop payment of pension with effect from ${stopDt};</li>
+<li>Commence family pension in my favour, as admissible under the West Bengal Services (Death-cum-Retirement Benefit) Rules, 1971.</li></ol>
+<p>${ap} A copy is enclosed.</p>
+<p>The only son of the deceased is ${son}; no other legal heir exists.</p>
+<p>I shall be grateful for an early order and a dated receipt for this application.</p><p>Yours faithfully,</p>${sg()}
+<p><b>Enclosures:</b> 1. Death certificate / hospital record 2. Copy of appointment approval memo 3. Copy of PPO 4. Bank passbook copy</p>`,
+`<h2>APPLICATION FOR FAMILY PENSION</h2>${hd()}
+<p><b>Sub: Prayer for sanction and payment of Family Pension on the death of my husband ${V('dName')}.</b></p>
+<p>Sir,</p><p>With due respect, I, <b>${V('sName')}</b>, wife of the late <b>${dec}</b>, beg to state that my husband${$('dDesig').value?`, ${V('dDesig')},`:''} expired on <b>${D('dDod')}</b> at ${V('dPlace')} at the age of ${V('dAge')}. His pension was being drawn under PPO No. ${V('dPpo')} dated ${D('dPpoDt')} through ${V('dTre')}, last drawn up to ${V('dLast')}.</p>
+<p>I am his legally wedded wife and sole eligible claimant. I therefore pray that Family Pension may kindly be sanctioned in my favour with effect from the day following the date of death, and be credited to my bank account stated below. Arrear pension due up to the date of death, if any, may also be released.</p>
+<table><tr><th>1</th><td>Name of deceased</td><td>${V('dName')}</td></tr><tr><th>2</th><td>Date of birth / death / age</td><td>${D('dDob')} / ${D('dDod')} / ${V('dAge')}</td></tr>
+<tr><th>3</th><td>Death certificate</td><td>No. ${V('cNo')}, registered ${D('cReg')}, issued ${D('cIss')} by ${V('cAuth')}</td></tr>
+<tr><th>4</th><td>Claimant & relationship</td><td>${V('sName')} (${V('sRel')}), DOB ${D('sDob')}</td></tr>
+<tr><th>5</th><td>Address</td><td>${V('sAddr')}</td></tr><tr><th>6</th><td>Mobile / Email</td><td>${V('sMob')} / ${V('sMail')}</td></tr>
+<tr><th>7</th><td>PAN / Aadhaar</td><td>${V('sPan')} / XXXX-XXXX-${$('sAad').value||'____'}</td></tr>
+<tr><th>8</th><td>Eligible children</td><td>${$('sKids').value.trim()||'None'}</td></tr>
+<tr><th>9</th><td>Bank account</td><td>${V('bBank')}, A/c ${V('bAc')}, IFSC ${V('bIfsc')}</td></tr><tr><th>10</th><td>Other legal heir</td><td>${son}${$('kDob').value?', DOB '+D('kDob'):''} – not claiming; NOC attached</td></tr></table>
+<p>Enclosures: as per checklist. Thanking you.</p><p>Yours faithfully,</p>${sg()}`,
+`<h2>DECLARATION & UNDERTAKING BY FAMILY PENSION CLAIMANT</h2>
+<p>I, <b>${V('sName')}</b>, wife of the late ${dec}, resident of ${V('sAddr')}, do hereby solemnly declare that:</p>
+<ol><li>My husband ${V('dName')} died on ${D('dDod')} and I am his surviving spouse.</li>
+<li>I have not remarried since his death (Remarriage: ${V('sRem')}); I shall inform the authority immediately if I do.</li>
+<li>Other pension / family pension drawn by me: ${V('sOth')}.</li>
+<li>No other person has any claim to the family pension, and no other claim has been preferred by me or anyone else. My only son, ${son}, has given his No-Objection to my claim.</li>
+<li>I shall refund any excess or wrong payment made to me, and will submit a Life Certificate as and when required.</li>
+<li>I undertake to inform the Treasury of any change of address or bank account.</li>
+<li>All the information given in this claim is true to the best of my knowledge. If found false, I am liable for action under the rules.</li></ol>
+<p class="r">Date: ${D('date')}, Place: ${V('place')}</p>${sg()}
+<p style="margin-top:30px">Attested by Head of Institution / Gazetted Officer: _________________ (Seal)</p>`,
+`<h2>BANK ACCOUNT DETAILS FOR CREDIT OF FAMILY PENSION</h2>
+<table><tr><td>Bank & Branch</td><td>${V('bBank')}</td></tr><tr><td>Account holders</td><td>${V('bHold')}</td></tr><tr><td>Account type</td><td>${V('bType')}</td></tr><tr><td>Account No.</td><td>${V('bAc')}</td></tr><tr><td>IFSC</td><td>${V('bIfsc')}</td></tr><tr><td>MICR</td><td>${V('bMicr')}</td></tr><tr><td>CIF No.</td><td>${V('bCif')}</td></tr><tr><td>Mode of operation</td><td>${V('bMop')}</td></tr><tr><td>Pension beneficiary</td><td>${V('sName')} (spouse of ${V('dName')})</td></tr></table>
+<p>I request that the family pension be credited to the above account. Attached: attested copy of first page of passbook / cancelled cheque. <i>Note: update the account to the surviving holder's name / convert to single account with the bank after the death certificate is submitted.</i></p>${sg()}`,
+`<h2>DOCUMENT CHECKLIST – FAMILY PENSION</h2><table>
+${['Application for family pension (Doc 2)','Declaration & undertaking (Doc 3)','Death certificate – No. '+V('cNo')+' (attested copy)','Original PPO / pension book / pension payment order copy','Bank passbook first page – A/c '+V('bAc')+' (attested)','Cancelled cheque','Aadhaar card of claimant','PAN card of claimant','Two passport photographs of claimant (attested)','Marriage certificate / family certificate / spouse identity proof','Specimen signature & thumb impression of claimant','Age proof of claimant (DOB)','Non-remarriage / non-employment declaration','Intimation letter to Treasury (Doc 1)','Appointment approval memo copy – No. '+V('aMemo')+' dt '+D('aMemoDt'),'No-Objection of son – '+V('kName')+' (Doc 7)','Life certificate (if required)','Children details & age proof (if eligible)'].map((x,i)=>`<tr><td style="width:30px">${i+1}</td><td>${x}</td><td style="width:40px">☐</td></tr>`).join('')}</table>
+<p class="noprint"><i>Confirm exact forms and rules with the Treasury / Pension Sanctioning Authority before submission.</i></p>`,
+`${`<p class="r">Date: ${D('date')}<br>Place: ${V('place')}</p><p>To<br>The Branch Manager<br><b>${V('bBank')}</b><br>${V('bAddr')}</p>
+<p><b>Sub: Request for conversion of Joint Savings Account No. ${V('bAc')} into a Single Account in the name of surviving holder ${V('sName')} and marking it as Pension Account.</b></p>
+<p>Sir / Madam,</p>
+<p>I, <b>${V('sName')}</b>, wife of the late ${dec}, am the surviving joint holder of the above Regular Savings Bank Account (CIF ${V('bCif')}, IFSC ${V('bIfsc')}), standing jointly in the names of <b>${V('bHold')}</b> with mode of operation <b>${V('bMop')}</b>.</p>
+<p>The other joint holder, <b>${V('dName')}</b>, passed away on <b>${D('dDod')}</b>. Death Certificate No. ${V('cNo')} dated ${D('cIss')}, issued by ${V('cAuth')}, is enclosed (attested copy; original available for verification).</p>
+<p>I therefore request you to kindly:</p>
+<ol><li>Note the death of ${V('dName')} and delete his name from the account;</li>
+<li>Convert the account into a <b>single account in my sole name</b> (${V('sName')}), as the surviving holder;</li>
+<li>Mark / tag this account as the <b>Pension Account</b> for credit of family pension (PPO No. ${V('dPpo')}), as the same will be submitted to the Treasury when I appear for family pension;</li>
+<li>Update my mobile number (${V('sMob')}) in the account.</li></ol>
+<p>I undertake to refund any amount credited after the date of death that is not payable to me. I declare that I am the only surviving holder and that all particulars given are true.</p>
+<p>Kindly do the needful at the earliest.</p><p>Yours faithfully,</p>${sg()}
+<p><b>Enclosures:</b> 1. Death certificate (attested) 2. Aadhaar &amp; PAN of claimant 3. Passbook copy 4. Specimen signature card / KYC form (as provided by branch)</p>`}`,
+`<h2>NO-OBJECTION / CONSENT BY SON</h2>
+<p>I, <b>${V('kName')}</b>, son of the late ${dec}, ${$('kAddr').value.trim()?'resident of '+V('kAddr'):'resident of '+V('sAddr')}, do hereby declare that:</p>
+<ol><li>My father ${V('dName')} (${V('dDesig')}, PPO No. ${V('dPpo')}) expired on ${D('dDod')}.</li>
+<li>I am his only son, and my mother <b>${V('sName')}</b> is his surviving spouse.</li>
+<li>I have no objection to the sanction and payment of family pension to my mother ${V('sName')}, and I do not claim any share of it.</li>
+<li>I have no objection to the conversion of the joint bank account No. ${V('bAc')} (${V('bBank')}) into a single account in the name of my mother, and to the settlement of all dues of my late father in her favour.</li>
+<li>I shall not raise any claim against the Treasury, the Bank or the School in this regard.</li></ol>
+<p class="r">Date: ${D('date')}, Place: ${V('place')}</p>
+<div class="sig"><div>Witness 1: ____________<br>Witness 2: ____________</div><div class="c">__________________<br>(${V('kName')})<br>Signature of Son${$('kMob').value?'<br>Mob: '+V('kMob'):''}</div></div>`];
+$('out').innerHTML=docs.map((h,i)=>`<div class="doc paper ${i==cur?'on':''}">${h}</div>`).join('');
+}
+let cur=0;function show(i){cur=i;document.querySelectorAll('.tabs button:not(.p)').forEach((b,j)=>b.classList.toggle('on',j==i));render()}
+function save(){try{localStorage.setItem('fp_claim',JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}}
+function clr(){try{localStorage.removeItem('fp_claim')}catch(e){}location.reload()}
+try{const s=JSON.parse(localStorage.getItem('fp_claim')||'{}');ids.forEach(i=>{if(s[i]!==undefined)$(i).value=s[i]})}catch(e){}
+if(!$('date').value)$('date').valueAsDate=new Date();
+document.addEventListener('input',()=>{render();save()});render();
+</script></body></html>
