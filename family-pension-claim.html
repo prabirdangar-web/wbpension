@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Family Pension Claim (Spouse) – Ajit Kumar Nandi</title>
+<title>Family Pension Claim (Spouse)</title>
 <style>
 :root{--b:#1a4d8f;--bg:#f3f6fb;--t:#1b2433}
 *{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--t);margin:0}
@@ -25,46 +25,46 @@ input,select,textarea{width:100%;padding:6px;border:1px solid #bcc6d6;border-rad
 <div class="wrap">
 <div class="ctl">
 <div class="card"><h3>Deceased (Pensioner / Employee)</h3>
-<label>Name</label><input id="dName" value="Ajit Kumar Nandi">
-<label>Father's name</label><input id="dFather" value="Late Panchanan Nandi">
+<label>Name</label><input id="dName">
+<label>Father's name</label><input id="dFather">
 <label>Date of birth</label><input id="dDob" type="date">
-<label>Date of death</label><input id="dDod" type="date" value="2026-10-13">
-<label>Age at death</label><input id="dAge" value="75 years">
-<label>Place of death</label><input id="dPlace" value="Tata Medical Center, New Town, North 24 Parganas, WB">
-<label>Last designation / School</label><input id="dDesig" value="Assistant Teacher, Chakshyampur J.P. High School">
-<label>Date of retirement</label><input id="dDor" type="date" value="2011-07-31">
-<label>PPO No. / Pension No.</label><input id="dPpo" value="SEC/S/BNK/00496/2011">
+<label>Date of death</label><input id="dDod" type="date">
+<label>Age at death</label><input id="dAge">
+<label>Place of death</label><input id="dPlace">
+<label>Last designation / School</label><input id="dDesig">
+<label>Date of retirement</label><input id="dDor" type="date">
+<label>PPO No. / Pension No.</label><input id="dPpo">
 <label>PPO date</label><input id="dPpoDt" type="date">
-<label>Treasury / Pension paying office</label><input id="dTre" value="Khatra Sub-Treasury"><label>Appointment approval – Memo No.</label><input id="aMemo" value="3576/S"><label>Memo date</label><input id="aMemoDt" type="date" value="1985-12-30"><label>Appointed w.e.f.</label><input id="aFrom" type="date" value="1985-11-18"><label>Approved by</label><input id="aAuth" value="District Inspector of Schools (Secondary Education), Bankura"><label>Hospital / doctor record</label><input id="dHosp" value="Tata Medical Center, Kolkata"><label>Death certificate status</label><select id="cStat"><option value="E">Enclosed (received)</option><option value="A">Awaited – to be submitted later</option></select>
+<label>Treasury / Pension paying office</label><input id="dTre" value="Khatra Sub-Treasury"><label>Appointment approval – Memo No.</label><input id="aMemo"><label>Memo date</label><input id="aMemoDt" type="date"><label>Appointed w.e.f.</label><input id="aFrom" type="date"><label>Approved by</label><input id="aAuth" value="District Inspector of Schools (Secondary Education), Bankura"><label>Hospital / doctor record</label><input id="dHosp"><label>Death certificate status</label><select id="cStat"><option value="E">Enclosed (received)</option><option value="A">Awaited – to be submitted later</option></select>
 <label>Pension last drawn up to (month)</label><input id="dLast" placeholder="e.g. September 2026"></div>
 <div class="card"><h3>Death Certificate</h3>
-<label>Certificate No.</label><input id="cNo" value="D/2026/0559424">
-<label>Date of registration</label><input id="cReg" type="date" value="2026-11-18">
-<label>Date of issue</label><input id="cIss" type="date" value="2026-11-18">
-<label>Issuing authority</label><input id="cAuth" value="Registrar (B&D), New Town Kolkata Development Authority"></div>
+<label>Certificate No.</label><input id="cNo">
+<label>Date of registration</label><input id="cReg" type="date">
+<label>Date of issue</label><input id="cIss" type="date">
+<label>Issuing authority</label><input id="cAuth"></div>
 <div class="card"><h3>Claimant (Spouse)</h3>
-<label>Name</label><input id="sName" value="Kajal Nandi">
+<label>Name</label><input id="sName">
 <label>Date of birth</label><input id="sDob" type="date">
 <label>Relationship</label><input id="sRel" value="Wife / Surviving spouse">
 <label>Marriage date (optional)</label><input id="sMar" type="date">
-<label>Address</label><textarea id="sAddr" rows="3">Vill. & P.O. Taldangra (Chenchurya), P.S. Taldangra, Dist. Bankura, West Bengal – 722152</textarea>
+<label>Address</label><textarea id="sAddr" rows="3"></textarea>
 <label>Mobile</label><input id="sMob" placeholder="10-digit mobile">
-<label>Email</label><input id="sMail" value="ajitnandi1951@gmail.com">
+<label>Email</label><input id="sMail">
 <label>PAN</label><input id="sPan" placeholder="Claimant PAN">
 <label>Aadhaar (last 4 only)</label><input id="sAad" maxlength="4">
 <label>Remarriage?</label><select id="sRem"><option>No</option><option>Yes</option></select>
 <label>Other family pension / pension drawn by claimant?</label><input id="sOth" value="None">
 <label>Eligible children (name, DOB; blank if none)</label><textarea id="sKids" rows="2"></textarea></div>
-<div class="card"><h3>Son (only son – legal heir)</h3><label>Name</label><input id="kName" value="Rudra Nandi"><label>Relationship</label><input id="kRel" value="Only son"><label>Date of birth</label><input id="kDob" type="date"><label>Mobile</label><input id="kMob" placeholder="10-digit mobile"><label>Address (if different)</label><input id="kAddr" placeholder="blank = same as claimant"></div>
+<div class="card"><h3>Son (only son – legal heir)</h3><label>Name</label><input id="kName"><label>Relationship</label><input id="kRel" value="Only son"><label>Date of birth</label><input id="kDob" type="date"><label>Mobile</label><input id="kMob" placeholder="10-digit mobile"><label>Address (if different)</label><input id="kAddr" placeholder="blank = same as claimant"></div>
 <div class="card"><h3>Bank Account (joint – either or survivor)</h3>
-<label>Bank / Branch</label><input id="bBank" value="State Bank of India, Taldangra Branch">
-<label>Account holders</label><input id="bHold" value="Ajit Kumar Nandi & Kajal Nandi">
-<label>Account No.</label><input id="bAc" value="32143405702">
-<label>IFSC</label><input id="bIfsc" value="SBIN0012397">
-<label>MICR</label><input id="bMicr" value="722002383">
-<label>CIF No.</label><input id="bCif" value="86073703690">
-<label>Account type / opened</label><input id="bType" value="Regular Savings, opened 16/01/2012">
-<label>Mode of operation</label><input id="bMop" value="Either or Survivor"><label>Branch manager address line</label><input id="bAddr" value="Vill. & P.O. Taldangra, Dist. Bankura – 722152 (Branch Code 12397)"></div>
+<label>Bank / Branch</label><input id="bBank">
+<label>Account holders</label><input id="bHold">
+<label>Account No.</label><input id="bAc">
+<label>IFSC</label><input id="bIfsc">
+<label>MICR</label><input id="bMicr">
+<label>CIF No.</label><input id="bCif">
+<label>Account type / opened</label><input id="bType">
+<label>Mode of operation</label><input id="bMop" value="Either or Survivor"><label>Branch manager address line</label><input id="bAddr"></div>
 <div class="card"><h3>Addressed to</h3>
 <label>Authority</label><input id="to" value="The Treasury Officer / Pension Sanctioning Authority, Khatra Sub-Treasury, Bankura">
 <label>Through</label><input id="thru" value="The Head of the Institution, Taldangra Fulmati High School (H.S.), Taldangra, Bankura">
